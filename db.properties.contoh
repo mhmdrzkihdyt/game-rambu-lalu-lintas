@@ -1,0 +1,5 @@
+# Contoh berkas konfigurasi koneksi basis data
+# Salin berkas ini menjadi db.properties dan sesuaikan kredensial MySQL Anda
+url=jdbc:mysql://localhost:3306/game_rambu_lalu_lintas?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Jakarta
+user=root
+password=
