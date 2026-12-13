@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="lap_rekap_jawaban" pageWidth="842" pageHeight="595" orientation="Landscape"
+              columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <parameter name="P_TGL_AWAL" class="java.lang.String"/>
+    <parameter name="P_TGL_AKHIR" class="java.lang.String"/>
+    <parameter name="P_TINGKAT" class="java.lang.String"/>
+    <queryString>
+        <![CDATA[SELECT r.nama_rambu, k.nama_kategori,
+                        SUM(CASE WHEN j.status_jawaban = 'Benar' THEN 1 ELSE 0 END) AS jml_benar,
+                        SUM(CASE WHEN j.status_jawaban <> 'Benar' THEN 1 ELSE 0 END) AS jml_salah
+                 FROM jawaban_sesi j
+                 JOIN sesi_permainan s ON s.id_sesi = j.id_sesi
+                 JOIN rambu r ON r.id_rambu = j.id_rambu
+                 JOIN kategori_rambu k ON k.id_kategori = r.id_kategori
+                 JOIN tingkat_kesulitan t ON t.id_tingkat = s.id_tingkat
+                 WHERE DATE(s.waktu_mulai) BETWEEN $P{P_TGL_AWAL} AND $P{P_TGL_AKHIR}
+                   AND ($P{P_TINGKAT} = 'Semua' OR t.nama_tingkat = $P{P_TINGKAT})
+                 GROUP BY r.id_rambu, r.nama_rambu, k.nama_kategori
+                 ORDER BY k.nama_kategori, jml_benar DESC]]>
+    </queryString>
+    <field name="nama_rambu" class="java.lang.String"/>
+    <field name="nama_kategori" class="java.lang.String"/>
+    <field name="jml_benar" class="java.lang.Long"/>
+    <field name="jml_salah" class="java.lang.Long"/>
+    <title>
+        <band height="55">
+            <staticText>
+                <reportElement x="0" y="5" width="802" height="24"/>
+                <textElement textAlignment="Center"><font size="16" isBold="true"/></textElement>
+                <text><![CDATA[LAPORAN REKAPITULASI JAWABAN BENAR DAN SALAH PER RAMBU & KATEGORI]]></text>
+            </staticText>
+        </band>
+    </title>
+    <detail>
+        <band height="24">
+            <textField><reportElement x="0" y="2" width="280" height="20"/><textFieldExpression><![CDATA[$F{nama_rambu}]]></textFieldExpression></textField>
+            <textField><reportElement x="285" y="2" width="140" height="20"/><textFieldExpression><![CDATA[$F{nama_kategori}]]></textFieldExpression></textField>
+            <textField><reportElement x="430" y="2" width="120" height="20"/><textFieldExpression><![CDATA[$F{jml_benar}]]></textFieldExpression></textField>
+            <textField><reportElement x="555" y="2" width="120" height="20"/><textFieldExpression><![CDATA[$F{jml_salah}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+</jasperReport>

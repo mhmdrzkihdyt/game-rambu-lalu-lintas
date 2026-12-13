@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="lap_riwayat_permainan" pageWidth="842" pageHeight="595" orientation="Landscape"
+              columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <parameter name="P_TGL_AWAL" class="java.lang.String"/>
+    <parameter name="P_TGL_AKHIR" class="java.lang.String"/>
+    <parameter name="P_TINGKAT" class="java.lang.String"/>
+    <parameter name="P_PEMAIN" class="java.lang.String"/>
+    <queryString>
+        <![CDATA[SELECT s.id_sesi, u.nama_lengkap AS nama_pemain, p.kelas, t.nama_tingkat,
+                        s.waktu_mulai, s.skor, s.jumlah_benar, s.jumlah_salah, s.status
+                 FROM sesi_permainan s
+                 JOIN pemain p ON p.id_pemain = s.id_pemain
+                 JOIN pengguna u ON u.id_pengguna = p.id_pengguna
+                 JOIN tingkat_kesulitan t ON t.id_tingkat = s.id_tingkat
+                 WHERE DATE(s.waktu_mulai) BETWEEN $P{P_TGL_AWAL} AND $P{P_TGL_AKHIR}
+                   AND ($P{P_TINGKAT} = 'Semua' OR t.nama_tingkat = $P{P_TINGKAT})
+                   AND ($P{P_PEMAIN} = 'Semua Siswa' OR u.nama_lengkap = $P{P_PEMAIN})
+                 ORDER BY s.waktu_mulai DESC]]>
+    </queryString>
+    <field name="id_sesi" class="java.lang.Integer"/>
+    <field name="nama_pemain" class="java.lang.String"/>
+    <field name="kelas" class="java.lang.String"/>
+    <field name="nama_tingkat" class="java.lang.String"/>
+    <field name="waktu_mulai" class="java.sql.Timestamp"/>
+    <field name="skor" class="java.lang.Integer"/>
+    <field name="jumlah_benar" class="java.lang.Integer"/>
+    <field name="jumlah_salah" class="java.lang.Integer"/>
+    <field name="status" class="java.lang.String"/>
+    <title>
+        <band height="55">
+            <staticText>
+                <reportElement x="0" y="5" width="802" height="24"/>
+                <textElement textAlignment="Center"><font size="16" isBold="true"/></textElement>
+                <text><![CDATA[LAPORAN RIWAYAT PERMAINAN SISWA - SDN 1 CIAWIGEBANG]]></text>
+            </staticText>
+        </band>
+    </title>
+    <detail>
+        <band height="24">
+            <textField><reportElement x="0" y="2" width="50" height="20"/><textFieldExpression><![CDATA[$F{id_sesi}]]></textFieldExpression></textField>
+            <textField><reportElement x="55" y="2" width="180" height="20"/><textFieldExpression><![CDATA[$F{nama_pemain}]]></textFieldExpression></textField>
+            <textField><reportElement x="240" y="2" width="90" height="20"/><textFieldExpression><![CDATA[$F{nama_tingkat}]]></textFieldExpression></textField>
+            <textField><reportElement x="335" y="2" width="150" height="20"/><textFieldExpression><![CDATA[$F{waktu_mulai}]]></textFieldExpression></textField>
+            <textField><reportElement x="490" y="2" width="70" height="20"/><textFieldExpression><![CDATA[$F{skor}]]></textFieldExpression></textField>
+            <textField><reportElement x="565" y="2" width="110" height="20"/><textFieldExpression><![CDATA[$F{jumlah_benar} + " / " + $F{jumlah_salah}]]></textFieldExpression></textField>
+            <textField><reportElement x="680" y="2" width="120" height="20"/><textFieldExpression><![CDATA[$F{status}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+</jasperReport>

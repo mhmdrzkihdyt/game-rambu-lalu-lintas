@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="lap_data_rambu" pageWidth="842" pageHeight="595" orientation="Landscape"
+              columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <parameter name="P_KATEGORI" class="java.lang.String"/>
+    <parameter name="P_TINGKAT" class="java.lang.String"/>
+    <parameter name="P_FOLDER_GAMBAR" class="java.lang.String"/>
+    <queryString>
+        <![CDATA[SELECT r.id_rambu, r.nama_rambu, k.nama_kategori, t.nama_tingkat, r.arti_rambu, r.berkas_gambar
+                 FROM rambu r
+                 JOIN kategori_rambu k ON k.id_kategori = r.id_kategori
+                 JOIN tingkat_kesulitan t ON t.id_tingkat = r.id_tingkat
+                 WHERE ($P{P_KATEGORI} = 'Semua' OR k.nama_kategori = $P{P_KATEGORI})
+                   AND ($P{P_TINGKAT} = 'Semua' OR t.nama_tingkat = $P{P_TINGKAT})
+                 ORDER BY k.nama_kategori, r.id_rambu]]>
+    </queryString>
+    <field name="id_rambu" class="java.lang.Integer"/>
+    <field name="nama_rambu" class="java.lang.String"/>
+    <field name="nama_kategori" class="java.lang.String"/>
+    <field name="nama_tingkat" class="java.lang.String"/>
+    <field name="arti_rambu" class="java.lang.String"/>
+    <field name="berkas_gambar" class="java.lang.String"/>
+    <title>
+        <band height="55">
+            <staticText>
+                <reportElement x="0" y="5" width="802" height="24"/>
+                <textElement textAlignment="Center"><font size="16" isBold="true"/></textElement>
+                <text><![CDATA[LAPORAN DATA RAMBU LALU LINTAS PER KATEGORI - SDN 1 CIAWIGEBANG]]></text>
+            </staticText>
+        </band>
+    </title>
+    <detail>
+        <band height="24">
+            <textField><reportElement x="0" y="2" width="40" height="20"/><textFieldExpression><![CDATA[$F{id_rambu}]]></textFieldExpression></textField>
+            <textField><reportElement x="45" y="2" width="200" height="20"/><textFieldExpression><![CDATA[$F{nama_rambu}]]></textFieldExpression></textField>
+            <textField><reportElement x="250" y="2" width="110" height="20"/><textFieldExpression><![CDATA[$F{nama_kategori}]]></textFieldExpression></textField>
+            <textField><reportElement x="365" y="2" width="90" height="20"/><textFieldExpression><![CDATA[$F{nama_tingkat}]]></textFieldExpression></textField>
+            <textField><reportElement x="460" y="2" width="340" height="20"/><textFieldExpression><![CDATA[$F{arti_rambu}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+</jasperReport>
