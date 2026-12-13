@@ -1,17 +1,20 @@
 package project_pemrograman_desktop.util;
 
-import java.awt.Image;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
 /**
  * Utilitas pengelolaan berkas gambar rambu lalu lintas (KF-04).
- * Memuat gambar dari folder aplikasi maupun classpath serta menyalin berkas gambar baru
- * secara permanen ke folder gambar_rambu/.
+ * Memuat gambar dari folder aplikasi maupun classpath secara proporsional
+ * tanpa distorsi atau terpotong, serta menyalin berkas baru ke folder gambar_rambu/.
  */
 public final class GambarUtil {
 
@@ -20,25 +23,42 @@ public final class GambarUtil {
     private GambarUtil() {
     }
 
-    public static ImageIcon muatIkon(String pathRelatif, int lebar, int tinggi) {
-        if (pathRelatif == null || pathRelatif.trim().isEmpty()) {
+    public static ImageIcon muatIkon(String pathRelatif, int maxLebar, int maxTinggi) {
+        if (pathRelatif == null || pathRelatif.trim().isEmpty() || maxLebar <= 0 || maxTinggi <= 0) {
             return null;
         }
-        File f = cariBerkas(pathRelatif.trim());
-        if (f != null && f.exists()) {
-            ImageIcon raw = new ImageIcon(f.getAbsolutePath());
-            Image scaled = raw.getImage().getScaledInstance(lebar, tinggi, Image.SCALE_SMOOTH);
-            return new ImageIcon(scaled);
+        BufferedImage img = null;
+        try {
+            File f = cariBerkas(pathRelatif.trim());
+            if (f != null && f.exists()) {
+                img = ImageIO.read(f);
+            }
+            if (img == null) {
+                String resourcePath = pathRelatif.startsWith("/")
+                        ? pathRelatif : "/" + pathRelatif.replace('\\', '/');
+                java.net.URL url = GambarUtil.class.getResource(resourcePath);
+                if (url != null) {
+                    img = ImageIO.read(url);
+                }
+            }
+        } catch (IOException ignored) {
         }
-        // Fallback ke classpath (misalnya ketika dikemas di dalam JAR)
-        String resourcePath = pathRelatif.startsWith("/") ? pathRelatif : "/" + pathRelatif.replace('\\', '/');
-        java.net.URL url = GambarUtil.class.getResource(resourcePath);
-        if (url != null) {
-            ImageIcon raw = new ImageIcon(url);
-            Image scaled = raw.getImage().getScaledInstance(lebar, tinggi, Image.SCALE_SMOOTH);
-            return new ImageIcon(scaled);
+        if (img == null || img.getWidth() <= 0 || img.getHeight() <= 0) {
+            return null;
         }
-        return null;
+
+        double skala = Math.min((double) maxLebar / img.getWidth(), (double) maxTinggi / img.getHeight());
+        int w = Math.max(1, (int) Math.round(img.getWidth() * skala));
+        int h = Math.max(1, (int) Math.round(img.getHeight() * skala));
+
+        BufferedImage hasil = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2 = hasil.createGraphics();
+        g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.drawImage(img, 0, 0, w, h, null);
+        g2.dispose();
+        return new ImageIcon(hasil);
     }
 
     public static File cariBerkas(String path) {
