@@ -1,23 +1,56 @@
 package project_pemrograman_desktop.view;
 
+import java.awt.Color;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
+import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import project_pemrograman_desktop.dao.PenggunaDao;
 import project_pemrograman_desktop.util.Koneksi;
+import project_pemrograman_desktop.util.TampilanUtil;
 import project_pemrograman_desktop.util.Validasi;
 
 /**
- * Dialog pendaftaran akun mandiri untuk Pemain/Siswa baru (KF-01, KF-07).
+ * Dialog pendaftaran akun mandiri untuk Pemain baru (KF-01, KF-07).
  */
-public class DlgDaftarAkun extends javax.swing.JDialog {
+public class DlgDaftarAkun extends javax.swing.JFrame {
 
     private final PenggunaDao penggunaDao = new PenggunaDao();
 
+    static {
+        TampilanUtil.initTema();
+    }
+
+    public DlgDaftarAkun() {
+        this(null, false);
+    }
+
     public DlgDaftarAkun(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
         initComponents();
-        setLocationRelativeTo(parent);
+        TampilanUtil.aturFullscreen(this, 680, 560);
+        aturTampilan();
         pasangEvent();
+    }
+
+    private void aturTampilan() {
+        if (getContentPane() instanceof javax.swing.JPanel panel) {
+            TampilanUtil.hiasLatarCeria(panel);
+        }
+        TampilanUtil.hiasHeaderModern(pnlHeader);
+        TampilanUtil.hiasLabelIkon(lblDialogTitle, FontAwesomeSolid.USER_PLUS, 22, TampilanUtil.KUNING_CERAH);
+        TampilanUtil.hiasLabelIkon(lblNamaLengkap, FontAwesomeSolid.USER_CIRCLE, 14, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblRegUsername, FontAwesomeSolid.USER, 14, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblRegSandi, FontAwesomeSolid.LOCK, 14, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblRegKonfirmasi, FontAwesomeSolid.KEY, 14, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblRegNis, FontAwesomeSolid.ID_CARD, 14, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblRegKelas, FontAwesomeSolid.LAYER_GROUP, 14, TampilanUtil.NAVY);
+        TampilanUtil.hiasInputIkon(txtRegNama, FontAwesomeSolid.USER_CIRCLE, "Nama lengkap pemain");
+        TampilanUtil.hiasInputIkon(txtRegUsername, FontAwesomeSolid.USER, "Minimal 3 karakter (tanpa spasi)");
+        TampilanUtil.hiasPassword(txtRegSandi, "Minimal 6 karakter");
+        TampilanUtil.hiasPassword(txtRegKonfirmasi, "Ketik ulang kata sandi");
+        TampilanUtil.hiasInputIkon(txtRegNis, FontAwesomeSolid.ID_CARD, "Nomor identitas (opsional)");
+        TampilanUtil.hiasInputIkon(txtRegKelas, FontAwesomeSolid.LAYER_GROUP, "Contoh: Umum");
+        TampilanUtil.hiasTombolPrimer(btnSimpanDaftar, FontAwesomeSolid.SAVE);
+        TampilanUtil.hiasTombolNetral(btnBatalDaftar, FontAwesomeSolid.TIMES);
     }
 
     private void pasangEvent() {
@@ -47,7 +80,7 @@ public class DlgDaftarAkun extends javax.swing.JDialog {
         }
         if (!Validasi.nisValid(nis)) {
             JOptionPane.showMessageDialog(this,
-                    "NIS hanya boleh berisi angka (4-20 digit) atau dikosongkan.",
+                    "Nomor identitas hanya boleh berisi 3-20 huruf, angka, atau tanda hubung (atau dikosongkan).",
                     "Validasi", JOptionPane.WARNING_MESSAGE);
             txtRegNis.requestFocus();
             return;
@@ -68,7 +101,7 @@ public class DlgDaftarAkun extends javax.swing.JDialog {
         }
 
         try {
-            penggunaDao.daftarPemain(nama, username, sandi, nis, kelas.isEmpty() ? "6A" : kelas);
+            penggunaDao.daftarPemain(nama, username, sandi, nis, kelas.isEmpty() ? "Umum" : kelas);
             JOptionPane.showMessageDialog(this,
                     "Pendaftaran akun berhasil!\nSilakan masuk menggunakan username: " + username,
                     "Registrasi Berhasil", JOptionPane.INFORMATION_MESSAGE);
@@ -103,8 +136,6 @@ public class DlgDaftarAkun extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Pendaftaran Akun Pemain Baru");
-        setModal(true);
-        setResizable(false);
 
         pnlHeader.setBackground(new java.awt.Color(27, 59, 111));
 
@@ -114,7 +145,7 @@ public class DlgDaftarAkun extends javax.swing.JDialog {
 
         lblDialogSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblDialogSubtitle.setForeground(new java.awt.Color(251, 191, 36));
-        lblDialogSubtitle.setText("Isi data dirimu dengan benar untuk mulai bermain");
+        lblDialogSubtitle.setText("Lengkapi profil akun untuk mulai bermain kuis rambu lalu lintas");
 
         javax.swing.GroupLayout pnlHeaderLayout = new javax.swing.GroupLayout(pnlHeader);
         pnlHeader.setLayout(pnlHeaderLayout);
@@ -158,12 +189,12 @@ public class DlgDaftarAkun extends javax.swing.JDialog {
         txtRegKonfirmasi.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
         lblRegNis.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblRegNis.setText("NIS (Opsional)");
+        lblRegNis.setText("No. Identitas (Opsional)");
 
         txtRegNis.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
         lblRegKelas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblRegKelas.setText("Kelas (misal: 6A)");
+        lblRegKelas.setText("Kategori / Komunitas");
 
         txtRegKelas.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
@@ -185,7 +216,7 @@ public class DlgDaftarAkun extends javax.swing.JDialog {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addGap(30, 30, 30)
+                .addContainerGap(40, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(btnSimpanDaftar, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -193,12 +224,12 @@ public class DlgDaftarAkun extends javax.swing.JDialog {
                         .addComponent(btnBatalDaftar, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblNamaLengkap, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblRegUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblRegSandi, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblRegKonfirmasi, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblRegNis, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblRegKelas, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblNamaLengkap, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblRegUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblRegSandi, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblRegKonfirmasi, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblRegNis, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblRegKelas, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtRegNama)
@@ -207,13 +238,13 @@ public class DlgDaftarAkun extends javax.swing.JDialog {
                             .addComponent(txtRegKonfirmasi)
                             .addComponent(txtRegNis)
                             .addComponent(txtRegKelas, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE))))
-                .addContainerGap(32, Short.MAX_VALUE))
+                .addContainerGap(40, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(25, 25, 25)
+                .addContainerGap(30, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblNamaLengkap)
                     .addComponent(txtRegNama, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -237,11 +268,11 @@ public class DlgDaftarAkun extends javax.swing.JDialog {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblRegKelas)
                     .addComponent(txtRegKelas, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
+                .addContainerGap(40, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSimpanDaftar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnBatalDaftar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addContainerGap(35, Short.MAX_VALUE))
         );
 
         pack();

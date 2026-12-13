@@ -9,8 +9,11 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import project_pemrograman_desktop.dao.PenggunaDao;
 import project_pemrograman_desktop.model.Pemain;
+import java.awt.Color;
+import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import project_pemrograman_desktop.util.Koneksi;
 import project_pemrograman_desktop.util.Sesi;
+import project_pemrograman_desktop.util.TampilanUtil;
 import project_pemrograman_desktop.util.Validasi;
 
 /**
@@ -22,12 +25,42 @@ public class FrmAkunPemain extends javax.swing.JFrame {
     private List<Pemain> daftar = new ArrayList<>();
     private Pemain dipilih = null;
 
+    static {
+        TampilanUtil.initTema();
+    }
+
     public FrmAkunPemain() {
         initComponents();
-        setLocationRelativeTo(null);
+        TampilanUtil.aturFullscreen(this, 960, 620);
+        aturTampilan();
         pasangEvent();
         muatTabel();
         kosongkan();
+    }
+
+    private void aturTampilan() {
+        if (getContentPane() instanceof javax.swing.JPanel panel) {
+            TampilanUtil.hiasLatarCeria(panel);
+        }
+        TampilanUtil.hiasHeaderModern(pnlHeader);
+        TampilanUtil.hiasLabelIkon(lblTitle, FontAwesomeSolid.USERS, 22, TampilanUtil.KUNING_CERAH);
+        TampilanUtil.hiasLabelIkon(lblIdPemain, FontAwesomeSolid.HASHTAG, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblUsername, FontAwesomeSolid.USER, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblNamaLengkap, FontAwesomeSolid.USER_CIRCLE, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblNis, FontAwesomeSolid.ID_CARD, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblKelas, FontAwesomeSolid.LAYER_GROUP, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblStatusAkun, FontAwesomeSolid.SHIELD_ALT, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblCari, FontAwesomeSolid.SEARCH, 14, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblFilterStatus, FontAwesomeSolid.FILTER, 14, TampilanUtil.NAVY);
+        TampilanUtil.hiasInputIkon(txtNamaLengkap, FontAwesomeSolid.USER_CIRCLE, "Nama lengkap pemain");
+        TampilanUtil.hiasInputIkon(txtNis, FontAwesomeSolid.ID_CARD, "Nomor identitas (opsional)");
+        TampilanUtil.hiasInputIkon(txtKelas, FontAwesomeSolid.LAYER_GROUP, "Contoh: Umum");
+        TampilanUtil.hiasInputIkon(txtCari, FontAwesomeSolid.SEARCH, "Cari nama, username, atau nomor identitas...");
+        TampilanUtil.hiasTombolPrimer(btnSimpan, FontAwesomeSolid.SAVE);
+        TampilanUtil.hiasTombolSekunder(btnToggleStatus, FontAwesomeSolid.SYNC_ALT);
+        TampilanUtil.hiasTombolNetral(btnBatal, FontAwesomeSolid.UNDO);
+        TampilanUtil.hiasTombolNetral(btnTutup, FontAwesomeSolid.TIMES);
+        TampilanUtil.hiasTabel(tblPemain);
     }
 
     private void pasangEvent() {
@@ -79,7 +112,8 @@ public class FrmAkunPemain extends javax.swing.JFrame {
                     p.getNamaLengkap(),
                     p.getNis() == null ? "-" : p.getNis(),
                     p.getKelas() == null ? "-" : p.getKelas(),
-                    p.isAktif() ? "Aktif" : "Nonaktif"
+                    p.isAktif() ? "Aktif" : "Nonaktif",
+                    p.getDibuatPada() != null ? p.getDibuatPada() : "-"
                 });
             }
         } catch (SQLException ex) {
@@ -118,7 +152,7 @@ public class FrmAkunPemain extends javax.swing.JFrame {
             return;
         }
         if (!Validasi.nisValid(nis)) {
-            JOptionPane.showMessageDialog(this, "NIS hanya boleh berupa angka (4-20 digit) atau kosong.", "Validasi", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Nomor identitas hanya boleh berupa 3-20 huruf, angka, atau tanda hubung (atau kosong).", "Validasi", JOptionPane.WARNING_MESSAGE);
             return;
         }
         try {
@@ -185,7 +219,6 @@ public class FrmAkunPemain extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Pengelolaan Data Akun Pemain");
-        setResizable(false);
 
         pnlHeader.setBackground(new java.awt.Color(27, 59, 111));
 
@@ -195,7 +228,7 @@ public class FrmAkunPemain extends javax.swing.JFrame {
 
         lblSub.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblSub.setForeground(new java.awt.Color(251, 191, 36));
-        lblSub.setText("Pantau data profil siswa, NIS, kelas, dan status keaktifan akun");
+        lblSub.setText("Kelola data profil pemain, nomor identitas, kelompok, dan status keaktifan akun");
 
         javax.swing.GroupLayout pnlHeaderLayout = new javax.swing.GroupLayout(pnlHeader);
         pnlHeader.setLayout(pnlHeaderLayout);
@@ -232,10 +265,10 @@ public class FrmAkunPemain extends javax.swing.JFrame {
         lblNamaLengkap.setText("Nama Lengkap *");
 
         lblNis.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblNis.setText("NIS (Nomor Induk)");
+        lblNis.setText("No. Identitas");
 
         lblKelas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblKelas.setText("Kelas");
+        lblKelas.setText("Kelompok");
 
         lblStatusAkun.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblStatusAkun.setText("Status");
@@ -282,7 +315,7 @@ public class FrmAkunPemain extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null}
             },
             new String [] {
-                "ID", "Username", "Nama Lengkap", "NIS", "Kelas", "Status", "Dibuat Pada"
+                "ID", "Username", "Nama Lengkap", "No. Identitas", "Kelompok", "Status", "Dibuat Pada"
             }
         ) {
             Class[] types = new Class [] {
@@ -310,7 +343,7 @@ public class FrmAkunPemain extends javax.swing.JFrame {
             .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane1)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblCari)
@@ -323,36 +356,36 @@ public class FrmAkunPemain extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(btnToggleStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnToggleStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblIdPemain, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblNamaLengkap, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblNis, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblIdPemain, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblNamaLengkap, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblNis, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(txtIdPemain, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(30, 30, 30)
-                                .addComponent(lblUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(lblUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(txtUsername))
                             .addComponent(txtNamaLengkap)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(txtNis, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(25, 25, 25)
-                                .addComponent(lblKelas, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtNis, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(20, 20, 20)
+                                .addComponent(lblKelas, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtKelas, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(25, 25, 25)
-                                .addComponent(lblStatusAkun, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtKelas, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(20, 20, 20)
+                                .addComponent(lblStatusAkun, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(cmbStatusAkun, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addGap(25, 25, 25))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -389,8 +422,8 @@ public class FrmAkunPemain extends javax.swing.JFrame {
                     .addComponent(cmbFilterStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
+                .addGap(20, 20, 20))
         );
 
         pack();

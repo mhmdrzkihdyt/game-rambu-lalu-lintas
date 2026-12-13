@@ -1,13 +1,15 @@
 package project_pemrograman_desktop.view;
 
-import java.awt.Image;
+import java.awt.Color;
 import java.sql.SQLException;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
+import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import project_pemrograman_desktop.dao.PenggunaDao;
 import project_pemrograman_desktop.util.GambarUtil;
 import project_pemrograman_desktop.util.Koneksi;
 import project_pemrograman_desktop.util.Sesi;
+import project_pemrograman_desktop.util.TampilanUtil;
 import project_pemrograman_desktop.util.Validasi;
 
 /**
@@ -18,24 +20,60 @@ public class FrmLogin extends javax.swing.JFrame {
 
     private final PenggunaDao penggunaDao = new PenggunaDao();
 
+    static {
+        TampilanUtil.initTema();
+    }
+
     public FrmLogin() {
         initComponents();
-        setLocationRelativeTo(null);
+        TampilanUtil.aturFullscreen(this, 960, 660);
+        aturTampilan();
         muatLogo();
         pasangEvent();
         getRootPane().setDefaultButton(btnMasuk);
     }
 
+    private void aturTampilan() {
+        TampilanUtil.hiasHeaderModern(pnlHeader);
+        TampilanUtil.hiasLatarCeria(pnlMain);
+        TampilanUtil.hiasKartuElevasi(pnlCard, Color.WHITE, TampilanUtil.KUNING_CERAH, 28, 18, 22);
+        lblTitleMasuk.setText("Selamat Datang, Penjelajah Jalan!");
+        TampilanUtil.hiasInputIkon(txtUsername, FontAwesomeSolid.USER, "Masukkan username");
+        TampilanUtil.hiasPassword(txtKataSandi, "Masukkan kata sandi");
+        TampilanUtil.hiasLabelIkon(lblUsername, FontAwesomeSolid.USER, 15, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblKataSandi, FontAwesomeSolid.LOCK, 15, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblPetunjuk, FontAwesomeSolid.INFO_CIRCLE, 14, TampilanUtil.BIRU_CERAH);
+        TampilanUtil.hiasTombolPrimer(btnMasuk, FontAwesomeSolid.SIGN_IN_ALT);
+        TampilanUtil.hiasTombolSekunder(btnDaftarAkun, FontAwesomeSolid.USER_PLUS);
+        TampilanUtil.hiasTombolNetral(btnKeluar, FontAwesomeSolid.SIGN_OUT_ALT);
+    }
+
     private void muatLogo() {
-        ImageIcon ikonHeader = GambarUtil.muatIkon("gambar_rambu/logo_aplikasi.png", 52, 52);
-        if (ikonHeader != null) {
-            lblHeaderLogo.setIcon(ikonHeader);
+        javax.swing.Icon ikonSvgHeader = TampilanUtil.ikonSvg("gambar_rambu/emblem_rambu.svg", 52);
+        if (ikonSvgHeader != null) {
+            lblHeaderLogo.setIcon(ikonSvgHeader);
             lblHeaderLogo.setText("");
+        } else {
+            ImageIcon ikonHeader = GambarUtil.muatIkon("gambar_rambu/logo_aplikasi.png", 52, 52);
+            if (ikonHeader != null) {
+                lblHeaderLogo.setIcon(ikonHeader);
+                lblHeaderLogo.setText("");
+            } else {
+                TampilanUtil.hiasLabelIkon(lblHeaderLogo, FontAwesomeSolid.TRAFFIC_LIGHT, 40, TampilanUtil.KUNING);
+            }
         }
-        ImageIcon ikonCard = GambarUtil.muatIkon("gambar_rambu/logo_aplikasi.png", 76, 76);
-        if (ikonCard != null) {
-            lblLogoCard.setIcon(ikonCard);
+        javax.swing.Icon ikonSvgCard = TampilanUtil.ikonSvg("gambar_rambu/emblem_rambu.svg", 80);
+        if (ikonSvgCard != null) {
+            lblLogoCard.setIcon(ikonSvgCard);
             lblLogoCard.setText("");
+        } else {
+            ImageIcon ikonCard = GambarUtil.muatIkon("gambar_rambu/logo_aplikasi.png", 80, 80);
+            if (ikonCard != null) {
+                lblLogoCard.setIcon(ikonCard);
+                lblLogoCard.setText("");
+            } else {
+                TampilanUtil.hiasLabelIkon(lblLogoCard, FontAwesomeSolid.TRAFFIC_LIGHT, 64, TampilanUtil.BIRU_CERAH);
+            }
         }
     }
 
@@ -115,7 +153,6 @@ public class FrmLogin extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Game Edukasi Rambu Lalu Lintas - Masuk / Daftar");
-        setResizable(false);
 
         pnlMain.setBackground(new java.awt.Color(241, 245, 249));
 
@@ -129,7 +166,7 @@ public class FrmLogin extends javax.swing.JFrame {
 
         lblHeaderSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblHeaderSubtitle.setForeground(new java.awt.Color(251, 191, 36));
-        lblHeaderSubtitle.setText("Media Edukasi Keselamatan Berlalu Lintas untuk Siswa Sekolah Dasar");
+        lblHeaderSubtitle.setText("Media Edukasi Interaktif Rambu Lalu Lintas untuk Semua Kalangan");
 
         javax.swing.GroupLayout pnlHeaderLayout = new javax.swing.GroupLayout(pnlHeader);
         pnlHeader.setLayout(pnlHeaderLayout);
@@ -137,7 +174,7 @@ public class FrmLogin extends javax.swing.JFrame {
             pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlHeaderLayout.createSequentialGroup()
                 .addGap(30, 30, 30)
-                .addComponent(lblHeaderLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblHeaderLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblHeaderTitle)
@@ -149,7 +186,7 @@ public class FrmLogin extends javax.swing.JFrame {
             .addGroup(pnlHeaderLayout.createSequentialGroup()
                 .addGap(16, 16, 16)
                 .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblHeaderLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblHeaderLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlHeaderLayout.createSequentialGroup()
                         .addComponent(lblHeaderTitle)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -269,24 +306,22 @@ public class FrmLogin extends javax.swing.JFrame {
         pnlMainLayout.setHorizontalGroup(
             pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
-                .addContainerGap(183, Short.MAX_VALUE)
-                .addComponent(pnlCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(183, 183, 183))
             .addGroup(pnlMainLayout.createSequentialGroup()
-                .addGap(250, 250, 250)
-                .addComponent(lblPetunjuk, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(40, Short.MAX_VALUE)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(pnlCard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblPetunjuk, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(40, Short.MAX_VALUE))
         );
         pnlMainLayout.setVerticalGroup(
             pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMainLayout.createSequentialGroup()
                 .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(40, 40, 40)
+                .addContainerGap(35, Short.MAX_VALUE)
                 .addComponent(pnlCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(lblPetunjuk)
-                .addContainerGap(50, Short.MAX_VALUE))
+                .addContainerGap(45, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -304,16 +339,7 @@ public class FrmLogin extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     public static void main(String args[]) {
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (Exception ex) {
-            java.util.logging.Logger.getLogger(FrmLogin.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
+        project_pemrograman_desktop.util.TampilanUtil.initTema();
 
         java.awt.EventQueue.invokeLater(() -> new FrmLogin().setVisible(true));
     }

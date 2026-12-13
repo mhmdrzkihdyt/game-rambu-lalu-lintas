@@ -4,8 +4,7 @@
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="2"/>
     <Property name="title" type="java.lang.String" value="Pengelolaan Data Akun Pemain"/>
-    <Property name="resizable" type="boolean" value="false"/>
-  </Properties>
+      </Properties>
   <SyntheticProperties>
     <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
     <SyntheticProperty name="generateCenter" type="boolean" value="true"/>
@@ -28,7 +27,7 @@
           <Component id="pnlHeader" alignment="0" max="32767" attributes="0"/>
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+              <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="jScrollPane1" max="32767" attributes="0"/>
                   <Group type="102" attributes="0">
                       <Component id="lblCari" min="-2" max="-2" attributes="0"/>
@@ -42,43 +41,43 @@
                       <Component id="btnTutup" min="-2" pref="100" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" attributes="0">
-                      <Component id="btnSimpan" min="-2" pref="140" max="-2" attributes="0"/>
+                      <Component id="btnSimpan" min="-2" pref="190" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="btnToggleStatus" min="-2" pref="180" max="-2" attributes="0"/>
+                      <Component id="btnToggleStatus" min="-2" pref="225" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="btnBatal" min="-2" pref="110" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lblIdPemain" min="-2" pref="120" max="-2" attributes="0"/>
-                          <Component id="lblNamaLengkap" min="-2" pref="120" max="-2" attributes="0"/>
-                          <Component id="lblNis" min="-2" pref="120" max="-2" attributes="0"/>
+                          <Component id="lblIdPemain" min="-2" pref="150" max="-2" attributes="0"/>
+                          <Component id="lblNamaLengkap" min="-2" pref="150" max="-2" attributes="0"/>
+                          <Component id="lblNis" min="-2" pref="150" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Group type="102" attributes="0">
                               <Component id="txtIdPemain" min="-2" pref="120" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
-                              <Component id="lblUsername" min="-2" pref="90" max="-2" attributes="0"/>
+                              <Component id="lblUsername" min="-2" pref="95" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Component id="txtUsername" max="32767" attributes="0"/>
                           </Group>
                           <Component id="txtNamaLengkap" max="32767" attributes="0"/>
                           <Group type="102" attributes="0">
-                              <Component id="txtNis" min="-2" pref="180" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                              <Component id="lblKelas" min="-2" pref="50" max="-2" attributes="0"/>
+                              <Component id="txtNis" min="-2" pref="170" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+                              <Component id="lblKelas" min="-2" pref="95" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Component id="txtKelas" min="-2" pref="100" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                              <Component id="lblStatusAkun" min="-2" pref="50" max="-2" attributes="0"/>
+                              <Component id="txtKelas" min="-2" pref="110" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+                              <Component id="lblStatusAkun" min="-2" pref="70" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Component id="cmbStatusAkun" min="-2" pref="120" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                   </Group>
               </Group>
-              <EmptySpace pref="25" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -122,8 +121,8 @@
                   <Component id="btnTutup" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-              <Component id="jScrollPane1" min="-2" pref="160" max="-2" attributes="0"/>
-              <EmptySpace pref="20" max="32767" attributes="0"/>
+              <Component id="jScrollPane1" pref="250" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -181,7 +180,7 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="24" green="bf" red="fb" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Pantau data profil siswa, NIS, kelas, dan status keaktifan akun"/>
+            <Property name="text" type="java.lang.String" value="Kelola data profil pemain, nomor identitas, kelompok, dan status keaktifan akun"/>
           </Properties>
         </Component>
       </SubComponents>
@@ -224,7 +223,7 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Segoe UI" size="13" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="NIS (Nomor Induk)"/>
+        <Property name="text" type="java.lang.String" value="No. Identitas"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="txtNis">
@@ -234,7 +233,7 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Segoe UI" size="13" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Kelas"/>
+        <Property name="text" type="java.lang.String" value="Kelompok"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="txtKelas">
@@ -377,8 +376,8 @@
                 <Column editable="false" title="ID" type="java.lang.Integer"/>
                 <Column editable="false" title="Username" type="java.lang.String"/>
                 <Column editable="false" title="Nama Lengkap" type="java.lang.String"/>
-                <Column editable="false" title="NIS" type="java.lang.String"/>
-                <Column editable="false" title="Kelas" type="java.lang.String"/>
+                <Column editable="false" title="No. Identitas" type="java.lang.String"/>
+                <Column editable="false" title="Kelompok" type="java.lang.String"/>
                 <Column editable="false" title="Status" type="java.lang.String"/>
                 <Column editable="false" title="Dibuat Pada" type="java.lang.String"/>
               </Table>
