@@ -10,6 +10,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.Timer;
+import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import project_pemrograman_desktop.dao.RambuDao;
 import project_pemrograman_desktop.dao.SesiDao;
 import project_pemrograman_desktop.model.JawabanSesi;
@@ -20,6 +21,7 @@ import project_pemrograman_desktop.model.TingkatKesulitan;
 import project_pemrograman_desktop.util.GambarUtil;
 import project_pemrograman_desktop.util.Koneksi;
 import project_pemrograman_desktop.util.Sesi;
+import project_pemrograman_desktop.util.TampilanUtil;
 
 /**
  * Layar Permainan Edukasi Rambu-Rambu Lalu Lintas (KF-10, KF-11, KF-12, KF-13, KF-14).
@@ -63,13 +65,36 @@ public class FrmPermainan extends javax.swing.JFrame {
                 : new TingkatKesulitan(1, "Mudah", 10, 60, 3, 100));
     }
 
+    static {
+        TampilanUtil.initTema();
+    }
+
     public FrmPermainan(TingkatKesulitan tingkat) {
         this.tingkat = tingkat;
         this.sisaNyawa = tingkat.getJumlahNyawa();
         initComponents();
-        setLocationRelativeTo(null);
+        TampilanUtil.aturFullscreen(this, 1000, 680);
+        aturTampilan();
         pasangEvent();
         siapkanSesi();
+    }
+
+    private void aturTampilan() {
+        if (getContentPane() instanceof javax.swing.JPanel panel) {
+            TampilanUtil.hiasLatarCeria(panel);
+        }
+        TampilanUtil.hiasHeaderModern(pnlStatusAtas);
+        TampilanUtil.hiasLabelIkon(lblStatusPemain, FontAwesomeSolid.USER_CIRCLE, 16, TampilanUtil.KUNING_CERAH);
+        TampilanUtil.hiasLabelIkon(lblStatusTingkat, FontAwesomeSolid.SLIDERS_H, 16, TampilanUtil.KUNING_CERAH);
+        TampilanUtil.hiasLabelIkon(lblStatusSoal, FontAwesomeSolid.LIST_ALT, 16, Color.WHITE);
+        TampilanUtil.hiasLabelIkon(lblStatusSkor, FontAwesomeSolid.STAR, 16, TampilanUtil.KUNING_CERAH);
+        TampilanUtil.hiasLabelIkon(lblSisaWaktu, FontAwesomeSolid.CLOCK, 16, TampilanUtil.BIRU_CERAH);
+        TampilanUtil.hiasLabelIkon(lblPertanyaan, FontAwesomeSolid.QUESTION_CIRCLE, 20, TampilanUtil.BIRU_CERAH);
+        TampilanUtil.hiasTombolBahaya(btnHentikan, FontAwesomeSolid.STOP_CIRCLE);
+        TampilanUtil.hiasTombolPrimer(btnLanjut, FontAwesomeSolid.ARROW_RIGHT);
+        TampilanUtil.hiasKartuElevasi(pnlBoxGambar, Color.WHITE, TampilanUtil.KUNING_CERAH, 24, 8, 12);
+        TampilanUtil.hiasKartuElevasi(pnlFeedback, Color.WHITE, TampilanUtil.BIRU_CERAH, 18, 12, 16);
+        prgWaktu.putClientProperty("FlatLaf.style", "arc: 999");
     }
 
     private void pasangEvent() {
@@ -93,7 +118,7 @@ public class FrmPermainan extends javax.swing.JFrame {
 
     private void siapkanSesi() {
         waktuMulaiSesi = LocalDateTime.now();
-        lblSkorMaksKet.setText("Skor maks: " + tingkat.getSkorPerSoal() + " poin/soal (berbasis kecepatan)");
+        lblSkorMaksKet.setText("Maks: " + tingkat.getSkorPerSoal() + " poin/soal (berbasis waktu)");
         try {
             List<Rambu> semua = rambuDao.aktifByTingkat(tingkat.getIdTingkat());
             Collections.shuffle(semua);
@@ -124,14 +149,9 @@ public class FrmPermainan extends javax.swing.JFrame {
         lblStatusSoal.setText("Soal: " + (indeksSoal + 1) + " / " + daftarSoal.size());
         lblStatusSkor.setText("Skor: " + skorTotal);
 
-        StringBuilder hati = new StringBuilder("Nyawa: ");
-        for (int i = 0; i < sisaNyawa; i++) {
-            hati.append("♥ ");
-        }
-        if (sisaNyawa == 0) {
-            hati.append("0");
-        }
-        lblStatusNyawa.setText(hati.toString().trim());
+        lblStatusNyawa.setText("Nyawa (" + sisaNyawa + "): ");
+        lblStatusNyawa.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
+        lblStatusNyawa.setIcon(TampilanUtil.ikonNyawa(sisaNyawa, tingkat.getJumlahNyawa()));
     }
 
     private void tampilkanSoal() {
@@ -144,7 +164,7 @@ public class FrmPermainan extends javax.swing.JFrame {
         sudahMenjawab = false;
         perbaruiStatusBar();
 
-        ImageIcon ikon = GambarUtil.muatIkon(r.getBerkasGambar(), 150, 150);
+        ImageIcon ikon = GambarUtil.muatIkon(r.getBerkasGambar(), 140, 140);
         if (ikon != null) {
             lblGambarRambu.setIcon(ikon);
             lblGambarRambu.setText("");
@@ -168,15 +188,14 @@ public class FrmPermainan extends javax.swing.JFrame {
         Collections.shuffle(opsiSaatIni);
 
         JButton[] tombol = { btnPilihanA, btnPilihanB, btnPilihanC, btnPilihanD };
-        String[] huruf = { "A. ", "B. ", "C. ", "D. " };
         for (int i = 0; i < 4; i++) {
-            tombol[i].setText("<html><body style='width:340px'>" + huruf[i] + opsiSaatIni.get(i).teks + "</body></html>");
+            tombol[i].setText("<html><body style='width:320px'><b>" + opsiSaatIni.get(i).teks + "</b></body></html>");
             tombol[i].setEnabled(true);
-            tombol[i].setBackground(new Color(241, 245, 249));
-            tombol[i].setForeground(new Color(27, 59, 111));
+            TampilanUtil.hiasTombolKuis(tombol[i], i);
         }
 
-        pnlFeedback.setBackground(new Color(248, 250, 252));
+        TampilanUtil.hiasKartu(pnlFeedback, Color.WHITE, TampilanUtil.GARIS_HALUS, 16, 10, 14);
+        lblFeedbackStatus.setIcon(TampilanUtil.ikon(FontAwesomeSolid.INFO_CIRCLE, 16, TampilanUtil.BIRU_CERAH));
         lblFeedbackStatus.setText("Pilih jawaban yang menurutmu paling tepat!");
         lblFeedbackStatus.setForeground(new Color(71, 85, 105));
         lblFeedbackPenjelasan.setText("Penjelasan rambu akan muncul setelah kamu menjawab.");
@@ -185,6 +204,7 @@ public class FrmPermainan extends javax.swing.JFrame {
         sisaDetik = tingkat.getBatasWaktu();
         prgWaktu.setMaximum(tingkat.getBatasWaktu());
         prgWaktu.setValue(sisaDetik);
+        prgWaktu.setForeground(TampilanUtil.HIJAU);
         lblSisaWaktu.setText("Sisa Waktu: " + sisaDetik + " detik");
         waktuMulaiSoalMs = System.currentTimeMillis();
         timerHitungMundur.restart();
@@ -194,6 +214,13 @@ public class FrmPermainan extends javax.swing.JFrame {
         sisaDetik--;
         prgWaktu.setValue(Math.max(0, sisaDetik));
         lblSisaWaktu.setText("Sisa Waktu: " + Math.max(0, sisaDetik) + " detik");
+        if (sisaDetik <= 10) {
+            prgWaktu.setForeground(TampilanUtil.MERAH);
+        } else if (sisaDetik <= 20) {
+            prgWaktu.setForeground(TampilanUtil.KUNING);
+        } else {
+            prgWaktu.setForeground(TampilanUtil.HIJAU);
+        }
         if (sisaDetik <= 0) {
             timerHitungMundur.stop();
             waktuHabis();
@@ -213,8 +240,7 @@ public class FrmPermainan extends javax.swing.JFrame {
         for (int i = 0; i < 4; i++) {
             tombol[i].setEnabled(false);
             if (opsiSaatIni.get(i).benar) {
-                tombol[i].setBackground(new Color(220, 252, 231));
-                tombol[i].setForeground(new Color(22, 101, 52));
+                TampilanUtil.hiasTombolKuisHasil(tombol[i], true);
             }
         }
 
@@ -224,17 +250,18 @@ public class FrmPermainan extends javax.swing.JFrame {
             jumlahBenar++;
             daftarJawaban.add(new JawabanSesi(indeksSoal + 1, r.getIdRambu(), null, "Benar", respons));
 
-            pnlFeedback.setBackground(new Color(220, 252, 231));
+            TampilanUtil.hiasKartu(pnlFeedback, TampilanUtil.HIJAU_MUDA, TampilanUtil.HIJAU, 16, 10, 14);
+            lblFeedbackStatus.setIcon(TampilanUtil.ikon(FontAwesomeSolid.CHECK_CIRCLE, 18, TampilanUtil.HIJAU));
             lblFeedbackStatus.setText("BENAR! Kamu mendapat +" + poin + " poin!");
             lblFeedbackStatus.setForeground(new Color(22, 101, 52));
         } else {
             jumlahSalah++;
             sisaNyawa = Math.max(0, sisaNyawa - 1);
-            tombol[indeksTombol].setBackground(new Color(254, 226, 226));
-            tombol[indeksTombol].setForeground(new Color(185, 28, 28));
+            TampilanUtil.hiasTombolKuisHasil(tombol[indeksTombol], false);
             daftarJawaban.add(new JawabanSesi(indeksSoal + 1, r.getIdRambu(), dipilih.idPengecoh, "Salah", respons));
 
-            pnlFeedback.setBackground(new Color(254, 226, 226));
+            TampilanUtil.hiasKartu(pnlFeedback, TampilanUtil.MERAH_MUDA, TampilanUtil.MERAH, 16, 10, 14);
+            lblFeedbackStatus.setIcon(TampilanUtil.ikon(FontAwesomeSolid.TIMES_CIRCLE, 18, TampilanUtil.MERAH));
             lblFeedbackStatus.setText("KURANG TEPAT! Jawaban benar: " + r.getArtiRambu());
             lblFeedbackStatus.setForeground(new Color(185, 28, 28));
         }
@@ -242,7 +269,7 @@ public class FrmPermainan extends javax.swing.JFrame {
         lblFeedbackPenjelasan.setText("<html><body style='width:680px'><b>Penjelasan:</b> " + r.getPenjelasan() + "</body></html>");
         perbaruiStatusBar();
         btnLanjut.setEnabled(true);
-        btnLanjut.setText((sisaNyawa <= 0 || indeksSoal + 1 >= daftarSoal.size()) ? "Lihat Hasil →" : "Soal Berikutnya →");
+        btnLanjut.setText((sisaNyawa <= 0 || indeksSoal + 1 >= daftarSoal.size()) ? "Lihat Hasil" : "Soal Berikutnya");
     }
 
     private void waktuHabis() {
@@ -257,16 +284,17 @@ public class FrmPermainan extends javax.swing.JFrame {
         for (int i = 0; i < 4; i++) {
             tombol[i].setEnabled(false);
             if (opsiSaatIni.get(i).benar) {
-                tombol[i].setBackground(new Color(220, 252, 231));
+                TampilanUtil.hiasTombolKuisHasil(tombol[i], true);
             }
         }
-        pnlFeedback.setBackground(new Color(254, 243, 199));
+        TampilanUtil.hiasKartu(pnlFeedback, TampilanUtil.KUNING_MUDA, TampilanUtil.KUNING, 16, 10, 14);
+        lblFeedbackStatus.setIcon(TampilanUtil.ikon(FontAwesomeSolid.CLOCK, 18, TampilanUtil.KUNING));
         lblFeedbackStatus.setText("WAKTU HABIS! Jawaban benar: " + r.getArtiRambu());
         lblFeedbackStatus.setForeground(new Color(180, 83, 9));
         lblFeedbackPenjelasan.setText("<html><body style='width:680px'><b>Penjelasan:</b> " + r.getPenjelasan() + "</body></html>");
         perbaruiStatusBar();
         btnLanjut.setEnabled(true);
-        btnLanjut.setText((sisaNyawa <= 0 || indeksSoal + 1 >= daftarSoal.size()) ? "Lihat Hasil →" : "Soal Berikutnya →");
+        btnLanjut.setText((sisaNyawa <= 0 || indeksSoal + 1 >= daftarSoal.size()) ? "Lihat Hasil" : "Soal Berikutnya");
     }
 
     private void selesaikanSesi(String status) {
@@ -298,6 +326,14 @@ public class FrmPermainan extends javax.swing.JFrame {
         dispose();
     }
 
+    @Override
+    public void dispose() {
+        if (timerHitungMundur != null) {
+            timerHitungMundur.stop();
+        }
+        super.dispose();
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -326,8 +362,7 @@ public class FrmPermainan extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Game Rambu Lalu Lintas - Bermain");
-        setResizable(false);
-
+        
         pnlStatusAtas.setBackground(new java.awt.Color(27, 59, 111));
 
         lblStatusPemain.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -347,9 +382,9 @@ public class FrmPermainan extends javax.swing.JFrame {
         lblStatusSkor.setText("Skor: 0");
 
         lblStatusNyawa.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblStatusNyawa.setForeground(new java.awt.Color(239, 68, 68));
+        lblStatusNyawa.setForeground(new java.awt.Color(255, 228, 230));
         lblStatusNyawa.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblStatusNyawa.setText("Nyawa: ♥ ♥ ♥");
+        lblStatusNyawa.setText("Nyawa: 3");
 
         javax.swing.GroupLayout pnlStatusAtasLayout = new javax.swing.GroupLayout(pnlStatusAtas);
         pnlStatusAtas.setLayout(pnlStatusAtasLayout);
@@ -357,7 +392,7 @@ public class FrmPermainan extends javax.swing.JFrame {
             pnlStatusAtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlStatusAtasLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addComponent(lblStatusPemain, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblStatusPemain, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(20, 20, 20)
                 .addComponent(lblStatusTingkat, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(20, 20, 20)
@@ -448,7 +483,7 @@ public class FrmPermainan extends javax.swing.JFrame {
         btnLanjut.setBackground(new java.awt.Color(37, 99, 235));
         btnLanjut.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnLanjut.setForeground(new java.awt.Color(255, 255, 255));
-        btnLanjut.setText("Lanjut ➔");
+        btnLanjut.setText("Lanjut");
         btnLanjut.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnLanjut.setEnabled(false);
 
@@ -462,7 +497,7 @@ public class FrmPermainan extends javax.swing.JFrame {
                     .addComponent(lblFeedbackStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblFeedbackPenjelasan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
-                .addComponent(btnLanjut, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnLanjut, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(16, 16, 16))
         );
         pnlFeedbackLayout.setVerticalGroup(
@@ -484,7 +519,7 @@ public class FrmPermainan extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(pnlStatusAtas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addGap(30, 30, 30)
+                .addContainerGap(40, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(pnlFeedback, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
@@ -492,9 +527,9 @@ public class FrmPermainan extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(prgWaktu, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(lblSkorMaksKet, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblSkorMaksKet, javax.swing.GroupLayout.PREFERRED_SIZE, 235, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnHentikan, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnHentikan, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(btnPilihanC, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 440, Short.MAX_VALUE)
@@ -505,15 +540,16 @@ public class FrmPermainan extends javax.swing.JFrame {
                             .addComponent(btnPilihanD, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addComponent(lblPertanyaan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(340, 340, 340)
-                        .addComponent(pnlBoxGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(30, Short.MAX_VALUE))
+                        .addContainerGap(330, Short.MAX_VALUE)
+                        .addComponent(pnlBoxGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(330, Short.MAX_VALUE)))
+                .addContainerGap(40, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pnlStatusAtas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(14, 14, 14)
+                .addContainerGap(20, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lblSisaWaktu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(prgWaktu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -521,7 +557,7 @@ public class FrmPermainan extends javax.swing.JFrame {
                         .addComponent(lblSkorMaksKet)
                         .addComponent(btnHentikan, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(14, 14, 14)
-                .addComponent(pnlBoxGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnlBoxGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblPertanyaan)
                 .addGap(18, 18, 18)
@@ -534,7 +570,7 @@ public class FrmPermainan extends javax.swing.JFrame {
                     .addComponent(btnPilihanD, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(pnlFeedback, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(18, Short.MAX_VALUE))
+                .addContainerGap(25, Short.MAX_VALUE))
         );
 
         pack();

@@ -1,9 +1,11 @@
 package project_pemrograman_desktop.view;
 
 import java.awt.Color;
+import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import project_pemrograman_desktop.model.SesiPermainan;
 import project_pemrograman_desktop.model.TingkatKesulitan;
 import project_pemrograman_desktop.util.Sesi;
+import project_pemrograman_desktop.util.TampilanUtil;
 
 /**
  * Form Hasil Permainan (KF-15).
@@ -17,13 +19,38 @@ public class FrmHasil extends javax.swing.JFrame {
         this(null, Sesi.getTingkatDipilih());
     }
 
+    static {
+        TampilanUtil.initTema();
+    }
+
     public FrmHasil(SesiPermainan sesi, TingkatKesulitan tingkat) {
         this.sesi = sesi;
         this.tingkat = tingkat;
         initComponents();
-        setLocationRelativeTo(null);
+        TampilanUtil.aturFullscreen(this, 800, 600);
+        aturTampilan();
         tampilkanHasil();
         pasangEvent();
+    }
+
+    private void aturTampilan() {
+        if (getContentPane() instanceof javax.swing.JPanel panel) {
+            TampilanUtil.hiasLatarCeria(panel);
+        }
+        TampilanUtil.hiasHeaderModern(pnlHeader);
+        TampilanUtil.hiasKartuElevasi(pnlCardHasil, Color.WHITE, TampilanUtil.KUNING_CERAH, 26, 20, 26);
+        TampilanUtil.hiasLabelIkon(lblStatusJudul, FontAwesomeSolid.TROPHY, 28, TampilanUtil.KUNING_CERAH);
+        TampilanUtil.hiasLabelIkon(lblTtlSkor, FontAwesomeSolid.STAR, 16, TampilanUtil.KUNING);
+        TampilanUtil.hiasLabelIkon(lblTtlBenar, FontAwesomeSolid.CHECK_CIRCLE, 16, TampilanUtil.HIJAU);
+        TampilanUtil.hiasLabelIkon(lblTtlSalah, FontAwesomeSolid.TIMES_CIRCLE, 16, TampilanUtil.MERAH);
+        TampilanUtil.hiasLabelIkon(lblTtlNyawa, FontAwesomeSolid.HEART, 16, TampilanUtil.MERAH);
+        TampilanUtil.hiasLabelIkon(lblTtlTingkat, FontAwesomeSolid.SLIDERS_H, 16, TampilanUtil.BIRU_CERAH);
+        TampilanUtil.hiasLabelIkon(lblTtlStatus, FontAwesomeSolid.SHIELD_ALT, 16, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblEvaluasiKetercapaian, FontAwesomeSolid.AWARD, 18, TampilanUtil.KUNING);
+
+        TampilanUtil.hiasTombolPrimer(btnMainLagi, FontAwesomeSolid.PLAY);
+        TampilanUtil.hiasTombolSekunder(btnRiwayat, FontAwesomeSolid.HISTORY);
+        TampilanUtil.hiasTombolNetral(btnMenuUtama, FontAwesomeSolid.HOME);
     }
 
     private void tampilkanHasil() {
@@ -41,17 +68,17 @@ public class FrmHasil extends javax.swing.JFrame {
         if ("Selesai".equalsIgnoreCase(sesi.getStatus()) && persen >= 80) {
             lblStatusJudul.setText("Luar Biasa, Hebat Sekali!");
             lblStatusSub.setText("Kamu sangat memahami arti rambu-rambu lalu lintas!");
-            lblEvaluasiKetercapaian.setText(String.format("Akurasi jawaban: %.0f%% — Pertahankan keselamatan di jalan!", persen));
+            lblEvaluasiKetercapaian.setText(String.format("Akurasi jawaban: %.0f%% - Pertahankan keselamatan di jalan!", persen));
             lblValStatus.setForeground(new Color(22, 163, 74));
         } else if ("Selesai".equalsIgnoreCase(sesi.getStatus())) {
             lblStatusJudul.setText("Bagus Sekali! Terus Berlatih!");
             lblStatusSub.setText("Sesi permainan berhasil diselesaikan dan tersimpan ke riwayat.");
-            lblEvaluasiKetercapaian.setText(String.format("Akurasi jawaban: %.0f%% — Coba lagi untuk skor lebih tinggi!", persen));
+            lblEvaluasiKetercapaian.setText(String.format("Akurasi jawaban: %.0f%% - Coba lagi untuk skor lebih tinggi!", persen));
             lblValStatus.setForeground(new Color(37, 99, 235));
         } else {
             lblStatusJudul.setText("Tetap Semangat, Ayo Coba Lagi!");
             lblStatusSub.setText("Status sesi: " + sesi.getStatus() + ". Kamu bisa belajar dari penjelasan rambu!");
-            lblEvaluasiKetercapaian.setText(String.format("Akurasi jawaban: %.0f%% — Jangan menyerah ya!", persen));
+            lblEvaluasiKetercapaian.setText(String.format("Akurasi jawaban: %.0f%% - Jangan menyerah ya!", persen));
             lblValStatus.setForeground(new Color(220, 38, 38));
         }
     }
@@ -99,13 +126,12 @@ public class FrmHasil extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Hasil Permainan");
-        setResizable(false);
 
         pnlHeader.setBackground(new java.awt.Color(27, 59, 111));
 
         lblStatusJudul.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lblStatusJudul.setForeground(new java.awt.Color(255, 255, 255));
-        lblStatusJudul.setText("Permainan Selesai! 🎉");
+        lblStatusJudul.setText("Permainan Selesai!");
 
         lblStatusSub.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblStatusSub.setForeground(new java.awt.Color(251, 191, 36));
@@ -160,7 +186,7 @@ public class FrmHasil extends javax.swing.JFrame {
         lblTtlNyawa.setText("Nyawa Tersisa :");
 
         lblValNyawa.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblValNyawa.setText("2 Nyawa (♥ ♥)");
+        lblValNyawa.setText("2 Nyawa");
 
         lblTtlTingkat.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblTtlTingkat.setText("Tingkat Kesulitan :");
@@ -176,7 +202,7 @@ public class FrmHasil extends javax.swing.JFrame {
 
         lblEvaluasiKetercapaian.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblEvaluasiKetercapaian.setForeground(new java.awt.Color(27, 59, 111));
-        lblEvaluasiKetercapaian.setText("Pencapaian: 90.0% Benar ➔ KOMPETENSI TERCAPAI (>= 80%)");
+        lblEvaluasiKetercapaian.setText("Pencapaian: 90.0% Benar - KOMPETENSI TERCAPAI (>= 80%)");
 
         javax.swing.GroupLayout pnlCardHasilLayout = new javax.swing.GroupLayout(pnlCardHasil);
         pnlCardHasil.setLayout(pnlCardHasilLayout);
@@ -260,29 +286,29 @@ public class FrmHasil extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addGap(50, 50, 50)
+                .addContainerGap(40, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(pnlCardHasil, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(btnMainLagi, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(btnRiwayat, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnRiwayat, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(btnMenuUtama, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(50, Short.MAX_VALUE))
+                .addContainerGap(40, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(25, 25, 25)
+                .addContainerGap(35, Short.MAX_VALUE)
                 .addComponent(pnlCardHasil, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(25, 25, 25)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnMainLagi, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnRiwayat, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnMenuUtama, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addContainerGap(40, Short.MAX_VALUE))
         );
 
         pack();
