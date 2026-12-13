@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS pemain (
   id_pemain   INT NOT NULL AUTO_INCREMENT,
   id_pengguna INT NOT NULL,                  -- relasi 1 ke 1 dengan pengguna
   nis         VARCHAR(20) NULL,
-  kelas       VARCHAR(10) NULL,              -- contoh: 6A
+  kelas       VARCHAR(10) NULL,              -- contoh: Umum
   PRIMARY KEY (id_pemain),
   CONSTRAINT uq_pemain_pengguna UNIQUE (id_pengguna),
   CONSTRAINT uq_pemain_nis UNIQUE (nis),
@@ -152,20 +152,22 @@ INSERT INTO tingkat_kesulitan (id_tingkat, nama_tingkat, jumlah_soal, batas_wakt
 
 -- Akun pengguna (semua kata sandi di-hash SHA-256 dengan garam acak 32 karakter)
 -- Akun uji:
---   Staf IT : staf.it / admin123 (Muhamad Rizki Hidayat)
---   Pemain  : ahmad / ahmad123, budi / budi123, siti / siti123, dina / dina123
+--   Staf IT : StafIT / admin123 (Muhamad Rizki Hidayat)
+--   Pemain  : Lita / Lita123, Firda / Firda123, Sherin / Sherin123, Siti / Siti123, Ziyad / Ziyad123
 INSERT INTO pengguna (id_pengguna, username, nama_lengkap, kata_sandi, garam, peran, aktif) VALUES
-  (1, 'staf.it', 'Muhamad Rizki Hidayat',     SHA2(CONCAT('a1b2c3d4e5f60718293a4b5c6d7e8f90','admin123'),256), 'a1b2c3d4e5f60718293a4b5c6d7e8f90', 'Staf IT', 1),
-  (2, 'ahmad',   'Ahmad Fauzi',               SHA2(CONCAT('11223344556677889900aabbccddeeff','ahmad123'),256), '11223344556677889900aabbccddeeff', 'Pemain',  1),
-  (3, 'budi',    'Budi Santoso',              SHA2(CONCAT('22334455667788990011bbccddeeffaa','budi123'),256),  '22334455667788990011bbccddeeffaa', 'Pemain',  1),
-  (4, 'siti',    'Siti Rahma',                SHA2(CONCAT('33445566778899001122ccddeeffaabb','siti123'),256),  '33445566778899001122ccddeeffaabb', 'Pemain',  1),
-  (5, 'dina',    'Dina Lestari',              SHA2(CONCAT('44556677889900112233ddeeffaabbcc','dina123'),256),  '44556677889900112233ddeeffaabbcc', 'Pemain',  1);
+  (1, 'StafIT', 'Muhamad Rizki Hidayat',        SHA2(CONCAT('a1b2c3d4e5f60718293a4b5c6d7e8f90','admin123'),256),  'a1b2c3d4e5f60718293a4b5c6d7e8f90', 'Staf IT', 1),
+  (2, 'Lita',   'Lita Widya Putri',             SHA2(CONCAT('11223344556677889900aabbccddeeff','Lita123'),256),   '11223344556677889900aabbccddeeff', 'Pemain',  1),
+  (3, 'Firda',  'Finda Farhana',                SHA2(CONCAT('22334455667788990011bbccddeeffaa','Firda123'),256),  '22334455667788990011bbccddeeffaa', 'Pemain',  1),
+  (4, 'Sherin', 'Sherin Tri Aprilia Pangesti',  SHA2(CONCAT('33445566778899001122ccddeeffaabb','Sherin123'),256), '33445566778899001122ccddeeffaabb', 'Pemain',  1),
+  (5, 'Siti',   'Siti Puspita Indriyanti',      SHA2(CONCAT('44556677889900112233ddeeffaabbcc','Siti123'),256),   '44556677889900112233ddeeffaabbcc', 'Pemain',  1),
+  (6, 'Ziyad',  'Ziyad Hakim Ayyasi',           SHA2(CONCAT('55667788990011223344eeffaabbccdd','Ziyad123'),256),  '55667788990011223344eeffaabbccdd', 'Pemain',  1);
 
 INSERT INTO pemain (id_pemain, id_pengguna, nis, kelas) VALUES
-  (1, 2, '10213', '6A'),
-  (2, 3, '20250810018', '6B'),
-  (3, 4, '20250810019', '6A'),
-  (4, 5, '20250810020', '6B');
+  (1, 2, 'ID-001', 'Umum'),
+  (2, 3, 'ID-002', 'Umum'),
+  (3, 4, 'ID-003', 'Komunitas'),
+  (4, 5, 'ID-004', 'Komunitas'),
+  (5, 6, 'ID-005', 'Umum');
 
 -- ============================================================================
 -- DATA 45 RAMBU AKTIF (10 MUDAH, 15 SEDANG, 20 SULIT) + 135 PENGECOH
@@ -177,7 +179,7 @@ INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (2, 'Peringatan perm
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (3, 'Rambu Larangan Stop', 2, 1, 'Kendaraan wajib berhenti sejenak untuk memastikan jalan aman', 'gambar_rambu/rambu_larangan_stop.png', 'Rambu segi delapan merah bertuliskan STOP mewajibkan pengendara berhenti sejenak sebelum melaju kembali.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (3, 'Dilarang parkir di sepanjang tepi jalan'), (3, 'Petunjuk menuju rumah sakit terdekat'), (3, 'Peringatan tikungan tajam ke kanan');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (4, 'Rambu Larangan Parkir', 2, 1, 'Dilarang memarkir kendaraan di area rambu', 'gambar_rambu/rambu_larangan_parkir.png', 'Huruf P yang dicoret miring merah menandakan kendaraan dilarang parkir, namun masih boleh berhenti sejenak.', 1, 1);
-INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (4, 'Dilarang berhenti dalam keadaan apa pun'), (4, 'Tempat parkir khusus sepeda motor'), (4, 'Peringatan area penyeberangan sekolah');
+INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (4, 'Dilarang berhenti dalam keadaan apa pun'), (4, 'Tempat parkir khusus sepeda motor'), (4, 'Peringatan area penyeberangan umum');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (5, 'Rambu Larangan Berhenti', 2, 1, 'Dilarang berhenti dan dilarang parkir di sepanjang area rambu', 'gambar_rambu/rambu_larangan_berhenti.png', 'Huruf S dengan tanda silang merah berarti kendaraan dilarang berhenti maupun parkir di titik tersebut.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (5, 'Kendaraan wajib berjalan pelan'), (5, 'Petunjuk lokasi pemberhentian bus'), (5, 'Dilarang mendahului kendaraan lain');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (6, 'Rambu Perintah Wajib Lurus', 3, 1, 'Pengendara wajib berjalan lurus mengikuti arah panah', 'gambar_rambu/rambu_perintah_lurus.png', 'Rambu lingkaran biru dengan panah putih ke atas memerintahkan kendaraan untuk tetap berjalan lurus.', 1, 1);
@@ -188,7 +190,7 @@ INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, be
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (8, 'Larangan membunyikan klakson di pasar'), (8, 'Petunjuk lokasi tempat ibadah'), (8, 'Peringatan jembatan sempit di depan');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (9, 'Rambu Peringatan Jalan Licin', 1, 1, 'Peringatan permukaan jalan licin, kurangi kecepatan', 'gambar_rambu/rambu_peringatan_jalan_licin.png', 'Gambar mobil dengan jejak ban berliku memperingatkan jalan licin terutama saat hujan turun.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (9, 'Dilarang melintas bagi mobil penumpang'), (9, 'Petunjuk area cuci kendaraan bermotor'), (9, 'Wajib menyalakan lampu jarak jauh');
-INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (10, 'Rambu Batas Kecepatan 40 km/jam', 2, 1, 'Kecepatan kendaraan dilarang melebihi 40 km per jam', 'gambar_rambu/rambu_larangan_kecepatan_40.png', 'Angka 40 di dalam lingkaran merah menetapkan batas kecepatan tertinggi 40 km/jam, umum di dekat sekolah.', 1, 1);
+INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (10, 'Rambu Batas Kecepatan 40 km/jam', 2, 1, 'Kecepatan kendaraan dilarang melebihi 40 km per jam', 'gambar_rambu/rambu_larangan_kecepatan_40.png', 'Angka 40 di dalam lingkaran merah menetapkan batas kecepatan tertinggi 40 km/jam, umum di dekat kawasan padat pejalan kaki.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (10, 'Kecepatan minimal wajib 40 km per jam'), (10, 'Jarak menuju kota berikutnya 40 kilometer'), (10, 'Peringatan tanjakan sepanjang 40 meter');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (11, 'Rambu Peringatan Turunan Curam', 1, 2, 'Peringatan jalan menurun tajam, gunakan gigi rendah', 'gambar_rambu/rambu_peringatan_turunan_curam.png', 'Rambu kuning dengan bidang miring menurun mengingatkan pengendara untuk mengendalikan rem dan gigi rendah.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (11, 'Peringatan jalan menanjak terjal'), (11, 'Dilarang parkir di jalan menurun'), (11, 'Petunjuk menuju tempat wisata bukit');
@@ -196,8 +198,8 @@ INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, be
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (12, 'Wajib berbelok ke kiri di persimpangan'), (12, 'Dilarang berbelok ke arah kiri'), (12, 'Petunjuk jalan satu arah ke kiri');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (13, 'Rambu Peringatan Tikungan Tajam Kanan', 1, 2, 'Peringatan terdapat tikungan tajam ke arah kanan', 'gambar_rambu/rambu_peringatan_hati_hati.png', 'Memberi peringatan bahwa jalan di depan menikung tajam ke kanan sehingga perlu mengurangi kecepatan.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (13, 'Wajib berbelok ke kanan segera'), (13, 'Dilarang berbelok ke arah kanan'), (13, 'Petunjuk jalur khusus kendaraan berat');
-INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (14, 'Rambu Peringatan Banyak Anak-Anak', 1, 2, 'Peringatan area sekolah atau banyak anak-anak melintas', 'gambar_rambu/rambu_peringatan_hati_hati.png', 'Dipasang di sekitar sekolah dasar seperti SDN 1 Ciawigebang agar pengendara melambat dan waspada.', 1, 1);
-INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (14, 'Petunjuk lokasi taman bermain kota'), (14, 'Larangan anak-anak berjalan di trotoar'), (14, 'Wajib membunyikan klakson berkali-kali');
+INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (14, 'Rambu Peringatan Kawasan Penyeberangan', 1, 2, 'Peringatan area kawasan ramai atau banyak pejalan kaki melintas', 'gambar_rambu/rambu_peringatan_hati_hati.png', 'Dipasang di sekitar kawasan fasilitas umum dan taman agar pengendara melambat dan waspada.', 1, 1);
+INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (14, 'Petunjuk lokasi taman kota'), (14, 'Larangan pejalan kaki melintasi trotoar'), (14, 'Wajib membunyikan klakson berkali-kali');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (15, 'Rambu Peringatan Persimpangan Empat', 1, 2, 'Peringatan akan memasuki persimpangan empat jalan', 'gambar_rambu/rambu_peringatan_hati_hati.png', 'Mengingatkan pengendara bahwa di depan terdapat perempatan sehingga harus waspada kendaraan dari arah lain.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (15, 'Petunjuk lokasi rumah sakit terdekat'), (15, 'Dilarang lurus pada persimpangan'), (15, 'Wajib memutar balik sebelum simpang');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (16, 'Rambu Peringatan Lampu Lalu Lintas', 1, 2, 'Peringatan di depan terdapat alat pemberi isyarat lalu lintas', 'gambar_rambu/rambu_peringatan_hati_hati.png', 'Pengendara diminta bersiap mematuhi lampu merah, kuning, dan hijau yang berada di depan.', 1, 1);
@@ -238,7 +240,7 @@ INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, be
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (33, 'Wajib memutar balik sebelum simpang'), (33, 'Larangan melingkari taman kota'), (33, 'Petunjuk arah menuju pusat kota');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (34, 'Rambu Peringatan Lalu Lintas Dua Arah', 1, 3, 'Peringatan jalan di depan berubah menjadi lalu lintas dua arah', 'gambar_rambu/rambu_peringatan_hati_hati.png', 'Pengendara harus tetap berada di lajur kiri karena kendaraan dari arah berlawanan melintas di jalur yang sama.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (34, 'Petunjuk jalan satu arah ke depan'), (34, 'Wajib berpindah ke lajur paling kanan'), (34, 'Larangan mendahului di jalan tol');
-INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (35, 'Rambu Larangan Bunyikan Klakson', 2, 3, 'Dilarang membunyikan isyarat suara atau klakson', 'gambar_rambu/rambu_larangan_berhenti.png', 'Umumnya dipasang di depan rumah sakit, sekolah, atau tempat ibadah untuk menjaga ketenangan lingkungan.', 1, 1);
+INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (35, 'Rambu Larangan Bunyikan Klakson', 2, 3, 'Dilarang membunyikan isyarat suara atau klakson', 'gambar_rambu/rambu_larangan_berhenti.png', 'Umumnya dipasang di depan rumah sakit, perpustakaan, atau tempat ibadah untuk menjaga ketenangan lingkungan.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (35, 'Wajib membunyikan klakson di tikungan'), (35, 'Petunjuk lokasi toko peralatan musik'), (35, 'Peringatan kebisingan di kawasan pabrik');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (36, 'Rambu Larangan Pejalan Kaki', 2, 3, 'Pejalan kaki dilarang melintas di ruas jalan ini', 'gambar_rambu/rambu_larangan_masuk.png', 'Dipasang di jalan bebas hambatan atau terowongan berbahaya yang tidak memiliki trotoar bagi pejalan kaki.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (36, 'Petunjuk jalur khusus pejalan kaki'), (36, 'Peringatan banyak pejalan kaki melintas'), (36, 'Wajib menyeberang melalui zebra cross');
@@ -251,7 +253,7 @@ INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (39, 'Batas lebar ja
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (40, 'Rambu Perintah Wajib Mengikuti Bundaran', 3, 3, 'Kendaraan wajib berjalan searah jarum jam mengelilingi bundaran', 'gambar_rambu/rambu_perintah_lurus.png', 'Lingkaran biru dengan tiga panah melingkar mewajibkan kendaraan mengikuti arus resmi bundaran.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (40, 'Dilarang memutar di sekitar bundaran'), (40, 'Peringatan jalan licin di bundaran'), (40, 'Petunjuk area daur ulang sampah');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (41, 'Rambu Perintah Lajur Khusus Pejalan Kaki', 3, 3, 'Jalur wajib khusus bagi pejalan kaki (trotoar/pedestrian)', 'gambar_rambu/rambu_perintah_lurus.png', 'Menetapkan jalur yang hanya boleh digunakan pejalan kaki sehingga kendaraan bermotor dilarang masuk.', 1, 1);
-INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (41, 'Larangan pejalan kaki memasuki area'), (41, 'Petunjuk tempat penyeberangan bawah tanah'), (41, 'Peringatan area bermain anak-anak');
+INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (41, 'Larangan pejalan kaki memasuki area'), (41, 'Petunjuk tempat penyeberangan bawah tanah'), (41, 'Peringatan kawasan taman rekreasi umum');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (42, 'Rambu Perintah Wajib Kecepatan Minimal 60', 3, 3, 'Kendaraan wajib melaju dengan kecepatan minimal 60 km per jam', 'gambar_rambu/rambu_perintah_lurus.png', 'Lingkaran biru bertuliskan angka 60 pada jalan tol mewajibkan kendaraan tidak melaju terlalu lambat.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (42, 'Kecepatan dilarang melebihi 60 km per jam'), (42, 'Jarak menuju pintu tol 60 kilometer'), (42, 'Peringatan batas muatan maksimal 60 ton');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (43, 'Rambu Petunjuk SPBU / Pom Bensin', 4, 3, 'Petunjuk lokasi Stasiun Pengisian Bahan Bakar Umum (SPBU)', 'gambar_rambu/rambu_petunjuk_rumah_sakit.png', 'Rambu biru bergambar pompa bahan bakar menginformasikan jarak atau lokasi SPBU terdekat.', 1, 1);
@@ -259,7 +261,7 @@ INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (43, 'Larangan memba
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (44, 'Rambu Petunjuk Jalan Buntu', 4, 3, 'Petunjuk bahwa ruas jalan di depan buntu atau tidak tembus', 'gambar_rambu/rambu_petunjuk_zebra_cross.png', 'Rambu persegi biru bergaris huruf T dengan ujung merah memberi tahu kendaraan bahwa jalan tidak berlanjut.', 1, 1);
 INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (44, 'Wajib berhenti sebelum ujung jalan'), (44, 'Peringatan persimpangan tiga di depan'), (44, 'Larangan memutar balik di gang');
 INSERT INTO rambu (id_rambu, nama_rambu, id_kategori, id_tingkat, arti_rambu, berkas_gambar, penjelasan, aktif, ditambahkan_oleh) VALUES (45, 'Rambu Petunjuk Masjid / Tempat Ibadah', 4, 3, 'Petunjuk lokasi tempat ibadah masjid di sekitar jalan', 'gambar_rambu/rambu_petunjuk_rumah_sakit.png', 'Rambu biru berlambang kubah masjid memudahkan pengguna jalan menemukan tempat ibadah terdekat.', 1, 1);
-INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (45, 'Larangan parkir di depan gedung umum'), (45, 'Petunjuk lokasi sekolah dasar negeri'), (45, 'Peringatan kawasan padat pejalan kaki');
+INSERT INTO pengecoh_rambu (id_rambu, teks_pengecoh) VALUES (45, 'Larangan parkir di depan gedung umum'), (45, 'Petunjuk lokasi balai pertemuan umum'), (45, 'Peringatan kawasan padat pejalan kaki');
 
 -- ============================================================================
 -- DATA UJI SESI PERMAINAN & JAWABAN SESI
@@ -269,7 +271,7 @@ INSERT INTO sesi_permainan (id_sesi, id_pemain, id_tingkat, waktu_mulai, waktu_s
   (2, 2, 1, '2026-11-29 09:05:00', '2026-11-29 09:08:45', 710, 8, 2, 1, 'Selesai'),
   (3, 3, 2, '2026-11-30 10:15:00', '2026-11-30 10:21:10', 1120, 13, 2, 1, 'Selesai'),
   (4, 1, 2, '2026-12-01 11:00:00', '2026-12-01 11:04:30', 540, 6, 3, 0, 'Kalah'),
-  (5, 4, 1, '2026-12-02 08:40:00', '2026-12-02 08:43:15', 910, 10, 0, 3, 'Selesai');
+  (5, 5, 1, '2026-12-02 08:40:00', '2026-12-02 08:43:15', 910, 10, 0, 3, 'Selesai');
 
 INSERT INTO jawaban_sesi (id_sesi, urutan, id_rambu, id_pengecoh_dipilih, status_jawaban, waktu_respons) VALUES
   (1, 1, 1, NULL, 'Benar', 5.2),

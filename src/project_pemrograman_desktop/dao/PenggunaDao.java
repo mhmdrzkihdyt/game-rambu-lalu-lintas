@@ -157,7 +157,7 @@ public class PenggunaDao {
     }
 
     /**
-     * Pencarian dan penyaringan akun pemain berdasarkan kata kunci (nama/username/NIS) dan kelas.
+     * Pencarian dan penyaringan akun pemain berdasarkan kata kunci (nama/username/identitas) dan kelompok.
      */
     public List<Pemain> cariPemain(String kataKunci, String filterKelas) throws SQLException {
         StringBuilder sql = new StringBuilder(

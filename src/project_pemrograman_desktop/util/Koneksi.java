@@ -75,7 +75,7 @@ public final class Koneksi {
             case 1146:
                 return "Tabel basis data tidak ditemukan (1146). Pastikan skrip DDL terbaru sudah dijalankan.";
             case 1062:
-                return "Data sudah terdaftar (duplikat). Gunakan nama, username, atau NIS yang berbeda.";
+                return "Data sudah terdaftar (duplikat). Gunakan nama, username, atau nomor identitas yang berbeda.";
             case 1451:
                 return "Data tidak dapat dihapus karena masih digunakan pada riwayat atau tabel lain.";
             case 1452:

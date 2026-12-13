@@ -32,9 +32,9 @@ public final class Validasi {
 
     public static boolean nisValid(String nis) {
         if (kosong(nis)) {
-            return true; // NIS bersifat opsional di skema (NULL diperbolehkan)
+            return true; // Nomor identitas bersifat opsional di skema (NULL diperbolehkan)
         }
-        return nis.trim().matches("^[0-9]{4,20}$");
+        return nis.trim().matches("^[a-zA-Z0-9-]{3,20}$");
     }
 
     /**
