@@ -43,7 +43,7 @@ public class UjiFungsiTahap2 {
         // 1. Koneksi JDBC via db.properties
         try (Connection con = Koneksi.buka()) {
             cek("UJI-01 Koneksi JDBC MySQL", con != null && !con.isClosed(),
-                    "Terhubung ke " + con.getMetaData().getDatabaseProductName() + " " + con.getMetaData().getDatabaseProductVersion());
+                    "Terhubung ke " + con.getMetaData().getDatabaseProductName() + " (phpMyAdmin / XAMPP)");
         }
 
         PenggunaDao pDao = new PenggunaDao();
@@ -53,16 +53,29 @@ public class UjiFungsiTahap2 {
         SesiDao sDao = new SesiDao();
 
         // 2. Login Staf IT & Pemain (Salted SHA-256)
-        PenggunaDao.HasilLogin loginStaf = pDao.masuk("staf.it", "admin123");
+        PenggunaDao.HasilLogin loginStaf = pDao.masuk("StafIT", "admin123");
         cek("UJI-02 Login Staf IT (Hash SHA-256+Salt)", loginStaf != null && loginStaf.pengguna.isStafIT(),
                 loginStaf != null ? "Masuk sebagai " + loginStaf.pengguna.getNamaLengkap() : "null");
 
-        PenggunaDao.HasilLogin loginPemain = pDao.masuk("ahmad", "ahmad123");
-        cek("UJI-03 Login Pemain (Hash SHA-256+Salt)", loginPemain != null && loginPemain.pemain != null,
-                loginPemain != null ? "Masuk sebagai " + loginPemain.pemain.getNamaLengkap() + " (Kelas " + loginPemain.pemain.getKelas() + ")" : "null");
+        String[][] akunPemain = {
+            {"Lita", "Lita123", "Lita Widya Putri"},
+            {"Firda", "Firda123", "Finda Farhana"},
+            {"Sherin", "Sherin123", "Sherin Tri Aprilia Pangesti"},
+            {"Siti", "Siti123", "Siti Puspita Indriyanti"},
+            {"Ziyad", "Ziyad123", "Ziyad Hakim Ayyasi"}
+        };
+        boolean semuaPemainOk = true;
+        for (String[] ak : akunPemain) {
+            PenggunaDao.HasilLogin hp = pDao.masuk(ak[0], ak[1]);
+            if (hp == null || hp.pemain == null || !ak[2].equals(hp.pengguna.getNamaLengkap())) {
+                semuaPemainOk = false;
+            }
+        }
+        cek("UJI-03 Login 5 Akun Pemain (Lita, Firda, Sherin, Siti, Ziyad)", semuaPemainOk,
+                "Seluruh 5 akun pemain berhasil diverifikasi SHA-256+Salt");
 
         // 3. Uji Negatif: Sandi salah & SQL Injection
-        PenggunaDao.HasilLogin loginSalah = pDao.masuk("staf.it", "salah999");
+        PenggunaDao.HasilLogin loginSalah = pDao.masuk("StafIT", "salah999");
         cek("UJI-04 Tolak Kata Sandi Salah", loginSalah == null, "Login ditolak sesuai harapan");
 
         PenggunaDao.HasilLogin loginSqli = pDao.masuk("' OR '1'='1' -- ", "bebas");
@@ -194,9 +207,9 @@ public class UjiFungsiTahap2 {
             });
         }
         File pdf2 = new File(dirPdf, "Laporan_2_Riwayat_Permainan.pdf");
-        LaporanUtil.eksporPdf(pdf2, "LAPORAN RIWAYAT PERMAINAN SISWA",
-                "Periode: Semua | Tingkat: Semua | Pemain: Semua Siswa",
-                new String[] { "ID", "Nama Siswa", "Tingkat", "Waktu Mulai", "Skor", "Benar/Salah", "Status" }, rows2, null);
+        LaporanUtil.eksporPdf(pdf2, "LAPORAN RIWAYAT PERMAINAN PEMAIN",
+                "Periode: Semua | Tingkat: Semua | Pemain: Semua Pemain",
+                new String[] { "ID", "Nama Pemain", "Tingkat", "Waktu Mulai", "Skor", "Benar/Salah", "Status" }, rows2, null);
 
         // Laporan 3: Rekapitulasi Jawaban Bergrafik
         List<SesiDao.RekapJawaban> rekap = sDao.rekapJawaban(null, null, null);
