@@ -86,18 +86,18 @@
           <Component id="pnlStatus" alignment="0" max="32767" attributes="0"/>
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+              <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="lblJudulRingkasan" min="-2" max="-2" attributes="0"/>
                   <Group type="102" attributes="0">
-                      <Component id="pnlCardRambu" min="-2" max="-2" attributes="0"/>
+                      <Component id="pnlCardRambu" max="32767" attributes="0"/>
                       <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                      <Component id="pnlCardPemain" min="-2" max="-2" attributes="0"/>
+                      <Component id="pnlCardPemain" max="32767" attributes="0"/>
                       <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                      <Component id="pnlCardSesi" min="-2" max="-2" attributes="0"/>
+                      <Component id="pnlCardSesi" max="32767" attributes="0"/>
                   </Group>
                   <Component id="pnlTabelTingkat" max="32767" attributes="0"/>
               </Group>
-              <EmptySpace pref="30" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -114,8 +114,8 @@
                   <Component id="pnlCardSesi" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-              <Component id="pnlTabelTingkat" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="35" max="32767" attributes="0"/>
+              <Component id="pnlTabelTingkat" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
               <Component id="pnlStatus" min="-2" max="-2" attributes="0"/>
           </Group>
       </Group>
@@ -475,7 +475,7 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="26" green="26" red="dc" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="(Catatan: Tingkat belum dapat dimainkan apabila jumlah rambu aktif &lt; jumlah soal per sesi. Tambahkan rambu melalui menu Data Master -&gt; Data Rambu Lalu Lintas)"/>
+            <Property name="text" type="java.lang.String" value="Catatan: Tingkat siap dimainkan jika jumlah rambu aktif mencukupi syarat soal per sesi (kelola di Data Master -> Rambu)."/>
           </Properties>
         </Component>
       </SubComponents>
@@ -536,7 +536,7 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="64" green="55" red="47" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Lokasi Penelitian: SDN 1 Ciawigebang, Kab. Kuningan"/>
+            <Property name="text" type="java.lang.String" value="Game Edukasi Rambu-Rambu Lalu Lintas"/>
           </Properties>
         </Component>
       </SubComponents>

@@ -4,8 +4,7 @@
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="2"/>
     <Property name="title" type="java.lang.String" value="Pengelolaan Data Rambu Lalu Lintas"/>
-    <Property name="resizable" type="boolean" value="false"/>
-  </Properties>
+      </Properties>
   <SyntheticProperties>
     <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
     <SyntheticProperty name="generateCenter" type="boolean" value="true"/>
@@ -28,30 +27,30 @@
           <Component id="pnlHeader" alignment="0" max="32767" attributes="0"/>
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+              <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="jScrollPane2" max="32767" attributes="0"/>
                   <Component id="pnlFilter" max="32767" attributes="0"/>
                   <Group type="102" attributes="0">
-                      <Component id="btnTambah" min="-2" pref="100" max="-2" attributes="0"/>
+                      <Component id="btnTambah" min="-2" pref="120" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="btnSimpan" min="-2" pref="100" max="-2" attributes="0"/>
+                      <Component id="btnSimpan" min="-2" pref="120" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="btnUbah" min="-2" pref="100" max="-2" attributes="0"/>
+                      <Component id="btnUbah" min="-2" pref="120" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="btnHapus" min="-2" pref="150" max="-2" attributes="0"/>
+                      <Component id="btnHapus" min="-2" pref="200" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="btnBatal" min="-2" pref="100" max="-2" attributes="0"/>
+                      <Component id="btnBatal" min="-2" pref="120" max="-2" attributes="0"/>
                       <EmptySpace max="32767" attributes="0"/>
-                      <Component id="btnTutup" min="-2" pref="100" max="-2" attributes="0"/>
+                      <Component id="btnTutup" min="-2" pref="120" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" attributes="0">
-                      <Component id="pnlIsianKiri" min="-2" max="-2" attributes="0"/>
+                      <Component id="pnlIsianKiri" max="32767" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="pnlPengecohKanan" min="-2" max="-2" attributes="0"/>
+                      <Component id="pnlPengecohKanan" min="-2" pref="380" max="-2" attributes="0"/>
                   </Group>
                   <Component id="lblPetunjukTabel" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace pref="25" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -76,10 +75,10 @@
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="pnlFilter" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-              <Component id="jScrollPane2" min="-2" pref="140" max="-2" attributes="0"/>
+              <Component id="jScrollPane2" pref="190" max="32767" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
               <Component id="lblPetunjukTabel" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="15" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -137,7 +136,7 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="24" green="bf" red="fb" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Kelola data rambu, gambar, jawaban benar, penjelasan, dan pilihan pengecoh"/>
+            <Property name="text" type="java.lang.String" value="Kelola data rambu, gambar, jawaban benar, &amp; pilihan pengecoh"/>
           </Properties>
         </Component>
       </SubComponents>
@@ -161,13 +160,13 @@
                   <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" attributes="0">
-                          <Component id="lblGambar" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="lblGambar" min="-2" pref="118" max="-2" attributes="0"/>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" attributes="0">
-                                  <Component id="txtBerkasGambar" min="-2" pref="330" max="-2" attributes="0"/>
+                                  <Component id="txtBerkasGambar" min="-2" pref="300" max="-2" attributes="0"/>
                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Component id="btnPilihGambar" min="-2" pref="120" max="-2" attributes="0"/>
+                                  <Component id="btnPilihGambar" min="-2" pref="155" max="-2" attributes="0"/>
                               </Group>
                               <Group type="102" attributes="0">
                                   <Component id="pnlPratinjauGambar" min="-2" pref="110" max="-2" attributes="0"/>
@@ -178,24 +177,24 @@
                       </Group>
                       <Group type="102" attributes="0">
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="lblIdRambu" min="-2" pref="100" max="-2" attributes="0"/>
-                              <Component id="lblKategori" min="-2" pref="100" max="-2" attributes="0"/>
-                              <Component id="lblArti" min="-2" pref="100" max="-2" attributes="0"/>
-                              <Component id="lblPenjelasan" min="-2" pref="100" max="-2" attributes="0"/>
+                              <Component id="lblIdRambu" min="-2" pref="118" max="-2" attributes="0"/>
+                              <Component id="lblKategori" min="-2" pref="118" max="-2" attributes="0"/>
+                              <Component id="lblArti" min="-2" pref="118" max="-2" attributes="0"/>
+                              <Component id="lblPenjelasan" min="-2" pref="118" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
                               <Group type="102" attributes="0">
                                   <Component id="txtIdRambu" min="-2" pref="90" max="-2" attributes="0"/>
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                                  <Component id="lblNamaRambu" min="-2" pref="90" max="-2" attributes="0"/>
+                                  <Component id="lblNamaRambu" min="-2" pref="115" max="-2" attributes="0"/>
                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Component id="txtNamaRambu" pref="245" max="32767" attributes="0"/>
+                                  <Component id="txtNamaRambu" pref="232" max="32767" attributes="0"/>
                               </Group>
                               <Group type="102" attributes="0">
                                   <Component id="cmbKategori" min="-2" pref="160" max="-2" attributes="0"/>
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                                  <Component id="lblTingkat" min="-2" pref="60" max="-2" attributes="0"/>
+                                  <Component id="lblTingkat" min="-2" pref="85" max="-2" attributes="0"/>
                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                   <Component id="cmbTingkat" max="32767" attributes="0"/>
                               </Group>
@@ -214,32 +213,32 @@
                   <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="lblIdRambu" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="txtIdRambu" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
+                      <Component id="txtIdRambu" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                       <Component id="lblNamaRambu" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="txtNamaRambu" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
+                      <Component id="txtNamaRambu" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="lblKategori" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="cmbKategori" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
+                      <Component id="cmbKategori" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                       <Component id="lblTingkat" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="cmbTingkat" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
+                      <Component id="cmbTingkat" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="lblArti" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="txtArtiRambu" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
+                      <Component id="txtArtiRambu" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="lblPenjelasan" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="txtPenjelasan" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
+                      <Component id="txtPenjelasan" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="lblGambar" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="txtBerkasGambar" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
-                      <Component id="btnPilihGambar" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
+                      <Component id="txtBerkasGambar" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                      <Component id="btnPilihGambar" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
@@ -394,9 +393,9 @@
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Component id="jScrollPane1" pref="330" max="32767" attributes="0"/>
                       <Group type="102" attributes="0">
-                          <Component id="btnTambahPengecoh" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="btnTambahPengecoh" min="-2" pref="118" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="btnUbahPengecoh" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="btnUbahPengecoh" min="-2" pref="118" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="btnHapusPengecoh" max="32767" attributes="0"/>
                       </Group>
@@ -609,7 +608,7 @@
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="lblFilterKat" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                  <Component id="cmbFilterKat" min="-2" pref="150" max="-2" attributes="0"/>
+                  <Component id="cmbFilterKat" min="-2" pref="175" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="lblFilterTingkat" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>

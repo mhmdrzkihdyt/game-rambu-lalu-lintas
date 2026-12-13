@@ -9,8 +9,11 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import project_pemrograman_desktop.dao.KategoriDao;
 import project_pemrograman_desktop.model.KategoriRambu;
+import java.awt.Color;
+import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import project_pemrograman_desktop.util.Koneksi;
 import project_pemrograman_desktop.util.Sesi;
+import project_pemrograman_desktop.util.TampilanUtil;
 import project_pemrograman_desktop.util.Validasi;
 
 /**
@@ -23,12 +26,40 @@ public class FrmKategori extends javax.swing.JFrame {
     private List<KategoriRambu> daftar = new ArrayList<>();
     private KategoriRambu dipilih = null;
 
+    static {
+        TampilanUtil.initTema();
+    }
+
     public FrmKategori() {
         initComponents();
-        setLocationRelativeTo(null);
+        TampilanUtil.aturFullscreen(this, 960, 620);
+        aturTampilan();
         pasangEvent();
         muatTabel();
         kosongkan();
+    }
+
+    private void aturTampilan() {
+        if (getContentPane() instanceof javax.swing.JPanel panel) {
+            TampilanUtil.hiasLatarCeria(panel);
+        }
+        TampilanUtil.hiasHeaderModern(pnlHeader);
+        TampilanUtil.hiasLabelIkon(lblTitle, FontAwesomeSolid.TAGS, 22, TampilanUtil.KUNING_CERAH);
+        TampilanUtil.hiasLabelIkon(lblIdKategori, FontAwesomeSolid.HASHTAG, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblNamaKategori, FontAwesomeSolid.TAG, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblKeterangan, FontAwesomeSolid.INFO_CIRCLE, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblCari, FontAwesomeSolid.SEARCH, 14, TampilanUtil.NAVY);
+        TampilanUtil.hiasInput(txtIdKategori, "Otomatis");
+        TampilanUtil.hiasInputIkon(txtNamaKategori, FontAwesomeSolid.TAG, "Contoh: Peringatan");
+        TampilanUtil.hiasInputIkon(txtKeterangan, FontAwesomeSolid.COMMENT_ALT, "Deskripsi singkat kategori rambu");
+        TampilanUtil.hiasInputIkon(txtCari, FontAwesomeSolid.SEARCH, "Cari nama atau keterangan kategori...");
+        TampilanUtil.hiasTombolSekunder(btnTambah, FontAwesomeSolid.PLUS);
+        TampilanUtil.hiasTombolPrimer(btnSimpan, FontAwesomeSolid.SAVE);
+        TampilanUtil.hiasTombolSekunder(btnUbah, FontAwesomeSolid.EDIT);
+        TampilanUtil.hiasTombolBahaya(btnHapus, FontAwesomeSolid.TRASH_ALT);
+        TampilanUtil.hiasTombolNetral(btnBatal, FontAwesomeSolid.UNDO);
+        TampilanUtil.hiasTombolNetral(btnTutup, FontAwesomeSolid.TIMES);
+        TampilanUtil.hiasTabel(tblKategori);
     }
 
     private void pasangEvent() {
@@ -172,7 +203,6 @@ public class FrmKategori extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Pengelolaan Data Kategori Rambu");
-        setResizable(false);
 
         pnlHeader.setBackground(new java.awt.Color(27, 59, 111));
 
@@ -299,7 +329,7 @@ public class FrmKategori extends javax.swing.JFrame {
             .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane1)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblCari)
@@ -308,26 +338,26 @@ public class FrmKategori extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnUbah, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnUbah, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblIdKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblNamaKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblKeterangan, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblIdKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblNamaKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblKeterangan, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtIdKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtNamaKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtKeterangan, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addGap(25, 25, 25))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -358,8 +388,8 @@ public class FrmKategori extends javax.swing.JFrame {
                     .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
+                .addGap(20, 20, 20))
         );
 
         pack();

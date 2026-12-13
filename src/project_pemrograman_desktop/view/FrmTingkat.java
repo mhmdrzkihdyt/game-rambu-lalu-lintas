@@ -7,8 +7,11 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import project_pemrograman_desktop.dao.TingkatDao;
 import project_pemrograman_desktop.model.TingkatKesulitan;
+import java.awt.Color;
+import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import project_pemrograman_desktop.util.Koneksi;
 import project_pemrograman_desktop.util.Sesi;
+import project_pemrograman_desktop.util.TampilanUtil;
 
 /**
  * Form Pengaturan Tingkat Kesulitan (KF-08).
@@ -19,11 +22,36 @@ public class FrmTingkat extends javax.swing.JFrame {
     private List<TingkatKesulitan> daftar = new ArrayList<>();
     private TingkatKesulitan dipilih = null;
 
+    static {
+        TampilanUtil.initTema();
+    }
+
     public FrmTingkat() {
         initComponents();
-        setLocationRelativeTo(null);
+        TampilanUtil.aturFullscreen(this, 960, 620);
+        aturTampilan();
         pasangEvent();
         muatTabel();
+    }
+
+    private void aturTampilan() {
+        if (getContentPane() instanceof javax.swing.JPanel panel) {
+            TampilanUtil.hiasLatarCeria(panel);
+        }
+        TampilanUtil.hiasHeaderModern(pnlHeader);
+        TampilanUtil.hiasLabelIkon(lblTitle, FontAwesomeSolid.SLIDERS_H, 22, TampilanUtil.KUNING_CERAH);
+        TampilanUtil.hiasLabelIkon(lblIdTingkat, FontAwesomeSolid.HASHTAG, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblNamaTingkat, FontAwesomeSolid.FLAG, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblJumlahSoal, FontAwesomeSolid.LIST_OL, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblBatasWaktu, FontAwesomeSolid.CLOCK, 13, TampilanUtil.BIRU_CERAH);
+        TampilanUtil.hiasLabelIkon(lblJumlahNyawa, FontAwesomeSolid.HEART, 13, TampilanUtil.MERAH);
+        TampilanUtil.hiasLabelIkon(lblSkorMaks, FontAwesomeSolid.STAR, 13, TampilanUtil.KUNING);
+        TampilanUtil.hiasInput(txtNamaTingkat, "Nama tingkat kesulitan");
+        TampilanUtil.hiasTombolPrimer(btnSimpan, FontAwesomeSolid.SAVE);
+        TampilanUtil.hiasTombolSekunder(btnResetDefault, FontAwesomeSolid.SYNC_ALT);
+        TampilanUtil.hiasTombolNetral(btnBatal, FontAwesomeSolid.UNDO);
+        TampilanUtil.hiasTombolNetral(btnTutup, FontAwesomeSolid.TIMES);
+        TampilanUtil.hiasTabel(tblTingkat);
     }
 
     private void pasangEvent() {
@@ -44,18 +72,24 @@ public class FrmTingkat extends javax.swing.JFrame {
     }
 
     private void muatTabel() {
+        int idSebelumnya = dipilih != null ? dipilih.getIdTingkat() : -1;
         DefaultTableModel model = (DefaultTableModel) tblTingkat.getModel();
         model.setRowCount(0);
         try {
             daftar = tingkatDao.semua();
-            for (TingkatKesulitan t : daftar) {
+            int idxPilih = 0;
+            for (int i = 0; i < daftar.size(); i++) {
+                TingkatKesulitan t = daftar.get(i);
+                if (t.getIdTingkat() == idSebelumnya) {
+                    idxPilih = i;
+                }
                 model.addRow(new Object[] {
                     t.getIdTingkat(), t.getNamaTingkat(), t.getJumlahSoal(),
                     t.getBatasWaktu(), t.getJumlahNyawa(), t.getSkorPerSoal()
                 });
             }
             if (!daftar.isEmpty()) {
-                tblTingkat.setRowSelectionInterval(0, 0);
+                tblTingkat.setRowSelectionInterval(idxPilih, idxPilih);
             }
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, Koneksi.pesan(ex), "Gagal Memuat", JOptionPane.ERROR_MESSAGE);
@@ -148,7 +182,6 @@ public class FrmTingkat extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Pengaturan Tingkat Kesulitan");
-        setResizable(false);
 
         pnlHeader.setBackground(new java.awt.Color(27, 59, 111));
 
@@ -269,21 +302,21 @@ public class FrmTingkat extends javax.swing.JFrame {
             .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane1)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(btnResetDefault, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnResetDefault, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblIdTingkat, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblJumlahSoal, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblJumlahNyawa, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblIdTingkat, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblJumlahSoal, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblJumlahNyawa, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtIdTingkat, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
@@ -291,15 +324,15 @@ public class FrmTingkat extends javax.swing.JFrame {
                             .addComponent(spnJumlahNyawa))
                         .addGap(35, 35, 35)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblNamaTingkat, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblBatasWaktu, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblSkorMaks, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblNamaTingkat, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblBatasWaktu, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblSkorMaks, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtNamaTingkat, javax.swing.GroupLayout.DEFAULT_SIZE, 180, Short.MAX_VALUE)
                             .addComponent(spnBatasWaktu)
                             .addComponent(spnSkorPerSoal))))
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addGap(25, 25, 25))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -331,7 +364,7 @@ public class FrmTingkat extends javax.swing.JFrame {
                     .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addGap(25, 25, 25))
         );
 
         pack();

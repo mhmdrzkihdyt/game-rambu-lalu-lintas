@@ -4,8 +4,7 @@
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="2"/>
     <Property name="title" type="java.lang.String" value="Pengelolaan Data Kategori Rambu"/>
-    <Property name="resizable" type="boolean" value="false"/>
-  </Properties>
+      </Properties>
   <SyntheticProperties>
     <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
     <SyntheticProperty name="generateCenter" type="boolean" value="true"/>
@@ -28,7 +27,7 @@
           <Component id="pnlHeader" alignment="0" max="32767" attributes="0"/>
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+              <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="jScrollPane1" max="32767" attributes="0"/>
                   <Group type="102" attributes="0">
                       <Component id="lblCari" min="-2" max="-2" attributes="0"/>
@@ -38,21 +37,21 @@
                       <Component id="btnTutup" min="-2" pref="100" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" attributes="0">
-                      <Component id="btnTambah" min="-2" pref="95" max="-2" attributes="0"/>
+                      <Component id="btnTambah" min="-2" pref="115" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="btnSimpan" min="-2" pref="95" max="-2" attributes="0"/>
+                      <Component id="btnSimpan" min="-2" pref="115" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="btnUbah" min="-2" pref="95" max="-2" attributes="0"/>
+                      <Component id="btnUbah" min="-2" pref="115" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="btnHapus" min="-2" pref="95" max="-2" attributes="0"/>
+                      <Component id="btnHapus" min="-2" pref="115" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="btnBatal" min="-2" pref="95" max="-2" attributes="0"/>
+                      <Component id="btnBatal" min="-2" pref="115" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lblIdKategori" min="-2" pref="120" max="-2" attributes="0"/>
-                          <Component id="lblNamaKategori" min="-2" pref="120" max="-2" attributes="0"/>
-                          <Component id="lblKeterangan" min="-2" pref="120" max="-2" attributes="0"/>
+                          <Component id="lblIdKategori" min="-2" pref="145" max="-2" attributes="0"/>
+                          <Component id="lblNamaKategori" min="-2" pref="145" max="-2" attributes="0"/>
+                          <Component id="lblKeterangan" min="-2" pref="145" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
@@ -62,7 +61,7 @@
                       </Group>
                   </Group>
               </Group>
-              <EmptySpace pref="25" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -100,8 +99,8 @@
                   <Component id="btnTutup" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-              <Component id="jScrollPane1" min="-2" pref="160" max="-2" attributes="0"/>
-              <EmptySpace pref="20" max="32767" attributes="0"/>
+              <Component id="jScrollPane1" pref="240" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>

@@ -20,9 +20,12 @@ import project_pemrograman_desktop.model.KategoriRambu;
 import project_pemrograman_desktop.model.PengecohRambu;
 import project_pemrograman_desktop.model.Rambu;
 import project_pemrograman_desktop.model.TingkatKesulitan;
+import java.awt.Color;
+import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import project_pemrograman_desktop.util.GambarUtil;
 import project_pemrograman_desktop.util.Koneksi;
 import project_pemrograman_desktop.util.Sesi;
+import project_pemrograman_desktop.util.TampilanUtil;
 import project_pemrograman_desktop.util.Validasi;
 
 /**
@@ -41,15 +44,58 @@ public class FrmRambu extends javax.swing.JFrame {
     private Rambu dipilih = null;
     private boolean sedangInisialisasi = true;
 
+    static {
+        TampilanUtil.initTema();
+    }
+
     public FrmRambu() {
         initComponents();
-        setLocationRelativeTo(null);
+        TampilanUtil.aturFullscreen(this, 1080, 720);
+        aturTampilan();
         lstPengecoh.setModel(modelPengecoh);
         muatComboReferensi();
         sedangInisialisasi = false;
         pasangEvent();
         muatTabel();
         kosongkan();
+    }
+
+    private void aturTampilan() {
+        if (getContentPane() instanceof javax.swing.JPanel panel) {
+            TampilanUtil.hiasLatarCeria(panel);
+        }
+        TampilanUtil.hiasHeaderModern(pnlHeader);
+        TampilanUtil.hiasLabelIkon(lblTitle, FontAwesomeSolid.TRAFFIC_LIGHT, 24, TampilanUtil.KUNING_CERAH);
+        TampilanUtil.hiasKartuElevasi(pnlIsianKiri, Color.WHITE, TampilanUtil.BIRU_CERAH, 18, 12, 14);
+        TampilanUtil.hiasKartuElevasi(pnlPengecohKanan, Color.WHITE, TampilanUtil.KUNING, 18, 12, 14);
+        TampilanUtil.hiasKartuElevasi(pnlFilter, Color.WHITE, TampilanUtil.NAVY, 16, 8, 12);
+        TampilanUtil.hiasLabelIkon(lblNamaRambu, FontAwesomeSolid.SIGN, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblKategori, FontAwesomeSolid.TAGS, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblTingkat, FontAwesomeSolid.SLIDERS_H, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblArti, FontAwesomeSolid.CHECK_CIRCLE, 13, TampilanUtil.HIJAU_TUA);
+        TampilanUtil.hiasLabelIkon(lblPenjelasan, FontAwesomeSolid.BOOK_OPEN, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblGambar, FontAwesomeSolid.IMAGE, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblCariNama, FontAwesomeSolid.SEARCH, 14, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblFilterKat, FontAwesomeSolid.FILTER, 14, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblFilterTingkat, FontAwesomeSolid.SLIDERS_H, 14, TampilanUtil.NAVY);
+        TampilanUtil.hiasInputIkon(txtNamaRambu, FontAwesomeSolid.SIGN, "Contoh: Rambu Peringatan Jalan Licin");
+        TampilanUtil.hiasInputIkon(txtArtiRambu, FontAwesomeSolid.CHECK_SQUARE, "Arti / jawaban yang benar");
+        TampilanUtil.hiasInputIkon(txtPenjelasan, FontAwesomeSolid.LIGHTBULB, "Penjelasan edukatif rambu lalu lintas");
+        TampilanUtil.hiasInputIkon(txtInputPengecoh, FontAwesomeSolid.LIST_ALT, "Teks pilihan pengecoh...");
+        TampilanUtil.hiasInputIkon(txtCariNama, FontAwesomeSolid.SEARCH, "Cari nama atau arti rambu...");
+
+        TampilanUtil.hiasTombolSekunder(btnPilihGambar, FontAwesomeSolid.IMAGE);
+        TampilanUtil.hiasTombolSekunder(btnTambahPengecoh, FontAwesomeSolid.PLUS);
+        TampilanUtil.hiasTombolSekunder(btnUbahPengecoh, FontAwesomeSolid.EDIT);
+        TampilanUtil.hiasTombolBahaya(btnHapusPengecoh, FontAwesomeSolid.TRASH_ALT);
+
+        TampilanUtil.hiasTombolSekunder(btnTambah, FontAwesomeSolid.PLUS);
+        TampilanUtil.hiasTombolPrimer(btnSimpan, FontAwesomeSolid.SAVE);
+        TampilanUtil.hiasTombolSekunder(btnUbah, FontAwesomeSolid.EDIT);
+        TampilanUtil.hiasTombolBahaya(btnHapus, FontAwesomeSolid.TRASH_ALT);
+        TampilanUtil.hiasTombolNetral(btnBatal, FontAwesomeSolid.UNDO);
+        TampilanUtil.hiasTombolNetral(btnTutup, FontAwesomeSolid.TIMES);
+        TampilanUtil.hiasTabel(tblRambu);
     }
 
     private void muatComboReferensi() {
@@ -162,9 +208,8 @@ public class FrmRambu extends javax.swing.JFrame {
                     r.getNamaRambu(),
                     r.getNamaKategori(),
                     r.getNamaTingkat(),
-                    r.getArtiRambu(),
-                    r.getDaftarPengecoh().size(),
-                    r.isAktif() ? "Aktif" : "Nonaktif"
+                    r.isAktif() ? "Aktif" : "Nonaktif",
+                    r.getNamaPenambah() != null ? r.getNamaPenambah() : "Staf IT"
                 });
             }
         } catch (SQLException ex) {
@@ -190,7 +235,7 @@ public class FrmRambu extends javax.swing.JFrame {
     }
 
     private void tampilkanPratinjau(String path) {
-        ImageIcon ikon = GambarUtil.muatIkon(path, 86, 80);
+        ImageIcon ikon = GambarUtil.muatIkon(path, 78, 78);
         if (ikon != null) {
             lblImgPreview.setIcon(ikon);
             lblImgPreview.setText("");
@@ -238,6 +283,16 @@ public class FrmRambu extends javax.swing.JFrame {
         if (idx < 0 || Validasi.kosong(teks)) {
             JOptionPane.showMessageDialog(this, "Pilih item pengecoh di daftar dan isi teks perubahannya.", "Validasi", JOptionPane.WARNING_MESSAGE);
             return;
+        }
+        if (teks.equalsIgnoreCase(txtArtiRambu.getText().trim())) {
+            JOptionPane.showMessageDialog(this, "Teks pengecoh tidak boleh sama dengan arti rambu yang benar.", "Validasi", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        for (int i = 0; i < modelPengecoh.size(); i++) {
+            if (i != idx && modelPengecoh.get(i).equalsIgnoreCase(teks)) {
+                JOptionPane.showMessageDialog(this, "Pengecoh tersebut sudah ada di daftar.", "Validasi", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
         }
         modelPengecoh.set(idx, teks);
         txtInputPengecoh.setText("");
@@ -326,7 +381,7 @@ public class FrmRambu extends javax.swing.JFrame {
         try {
             if (rambuDao.sudahDipakaiDiSesi(dipilih.getIdRambu())) {
                 int j = JOptionPane.showConfirmDialog(this,
-                        "Rambu \"" + dipilih.getNamaRambu() + "\" sudah pernah dimainkan siswa sehingga tidak dapat dihapus permanen.\n"
+                        "Rambu \"" + dipilih.getNamaRambu() + "\" sudah pernah dimainkan sehingga tidak dapat dihapus permanen.\n"
                         + "Nonaktifkan rambu ini agar tidak muncul lagi di permainan?",
                         "Rambu Sudah Dipakai (Soft Delete)", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
                 if (j == JOptionPane.YES_OPTION) {
@@ -403,7 +458,6 @@ public class FrmRambu extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Pengelolaan Data Rambu Lalu Lintas");
-        setResizable(false);
 
         pnlHeader.setBackground(new java.awt.Color(27, 59, 111));
 
@@ -480,35 +534,35 @@ public class FrmRambu extends javax.swing.JFrame {
                 .addGap(14, 14, 14)
                 .addGroup(pnlIsianKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlIsianKiriLayout.createSequentialGroup()
-                        .addComponent(lblGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(pnlIsianKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(pnlIsianKiriLayout.createSequentialGroup()
-                                .addComponent(txtBerkasGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtBerkasGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnPilihGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(btnPilihGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(pnlIsianKiriLayout.createSequentialGroup()
                                 .addComponent(pnlPratinjauGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
                                 .addComponent(chkAktif))))
                     .addGroup(pnlIsianKiriLayout.createSequentialGroup()
                         .addGroup(pnlIsianKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblIdRambu, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblArti, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblPenjelasan, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblIdRambu, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblArti, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblPenjelasan, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(pnlIsianKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(pnlIsianKiriLayout.createSequentialGroup()
                                 .addComponent(txtIdRambu, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
-                                .addComponent(lblNamaRambu, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(lblNamaRambu, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtNamaRambu, javax.swing.GroupLayout.DEFAULT_SIZE, 245, Short.MAX_VALUE))
+                                .addComponent(txtNamaRambu, javax.swing.GroupLayout.DEFAULT_SIZE, 232, Short.MAX_VALUE))
                             .addGroup(pnlIsianKiriLayout.createSequentialGroup()
                                 .addComponent(cmbKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
-                                .addComponent(lblTingkat, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(lblTingkat, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(cmbTingkat, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addComponent(txtArtiRambu)
@@ -521,28 +575,28 @@ public class FrmRambu extends javax.swing.JFrame {
                 .addGap(10, 10, 10)
                 .addGroup(pnlIsianKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblIdRambu)
-                    .addComponent(txtIdRambu, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtIdRambu, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblNamaRambu)
-                    .addComponent(txtNamaRambu, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtNamaRambu, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlIsianKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblKategori)
-                    .addComponent(cmbKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblTingkat)
-                    .addComponent(cmbTingkat, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmbTingkat, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlIsianKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblArti)
-                    .addComponent(txtArtiRambu, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtArtiRambu, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlIsianKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblPenjelasan)
-                    .addComponent(txtPenjelasan, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtPenjelasan, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlIsianKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblGambar)
-                    .addComponent(txtBerkasGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnPilihGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtBerkasGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnPilihGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlIsianKiriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnlPratinjauGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -733,27 +787,27 @@ public class FrmRambu extends javax.swing.JFrame {
             .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane2)
                     .addComponent(pnlFilter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnUbah, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnUbah, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(pnlIsianKiri, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlIsianKiri, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(18, 18, 18)
-                        .addComponent(pnlPengecohKanan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(pnlPengecohKanan, javax.swing.GroupLayout.PREFERRED_SIZE, 380, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(lblPetunjukTabel))
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addGap(25, 25, 25))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -774,10 +828,10 @@ public class FrmRambu extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(pnlFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblPetunjukTabel)
-                .addContainerGap(15, Short.MAX_VALUE))
+                .addGap(15, 15, 15))
         );
 
         pack();

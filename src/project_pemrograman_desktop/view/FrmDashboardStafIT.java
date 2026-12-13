@@ -1,5 +1,9 @@
 package project_pemrograman_desktop.view;
 
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.sql.SQLException;
@@ -8,12 +12,14 @@ import java.util.Map;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import project_pemrograman_desktop.dao.RambuDao;
 import project_pemrograman_desktop.dao.SesiDao;
 import project_pemrograman_desktop.dao.TingkatDao;
 import project_pemrograman_desktop.model.TingkatKesulitan;
 import project_pemrograman_desktop.util.Koneksi;
 import project_pemrograman_desktop.util.Sesi;
+import project_pemrograman_desktop.util.TampilanUtil;
 
 /**
  * Dashboard Staf IT dengan ringkasan data dari MySQL dan pembatasan hak akses menu (KF-09).
@@ -24,12 +30,66 @@ public class FrmDashboardStafIT extends javax.swing.JFrame {
     private final RambuDao rambuDao = new RambuDao();
     private final TingkatDao tingkatDao = new TingkatDao();
 
+    static {
+        TampilanUtil.initTema();
+    }
+
     public FrmDashboardStafIT() {
         initComponents();
-        setLocationRelativeTo(null);
+        TampilanUtil.aturFullscreen(this, 1024, 680);
+        aturTampilan();
         terapkanHakAkses();
         pasangEvent();
         muatRingkasan();
+    }
+
+    private void aturTampilan() {
+        if (getContentPane() instanceof javax.swing.JPanel panel) {
+            TampilanUtil.hiasLatarCeria(panel);
+        }
+        TampilanUtil.hiasHeaderModern(pnlHeader);
+        javax.swing.Icon svgDash = TampilanUtil.ikonSvg("gambar_rambu/emblem_rambu.svg", 40);
+        if (svgDash != null) {
+            lblDashboardTitle.setIcon(svgDash);
+            lblDashboardTitle.setIconTextGap(12);
+        } else {
+            TampilanUtil.hiasLabelIkon(lblDashboardTitle, FontAwesomeSolid.SHIELD_ALT, 26, TampilanUtil.KUNING_CERAH);
+        }
+        TampilanUtil.hiasLabelIkon(lblJudulRingkasan, FontAwesomeSolid.CHART_BAR, 18, TampilanUtil.NAVY);
+        TampilanUtil.hiasKartuElevasi(pnlCardRambu, Color.WHITE, TampilanUtil.BIRU_CERAH, 22, 14, 16);
+        TampilanUtil.hiasKartuElevasi(pnlCardPemain, Color.WHITE, TampilanUtil.HIJAU_TUA, 22, 14, 16);
+        TampilanUtil.hiasKartuElevasi(pnlCardSesi, Color.WHITE, TampilanUtil.KUNING, 22, 14, 16);
+        TampilanUtil.hiasKartuElevasi(pnlTabelTingkat, Color.WHITE, TampilanUtil.NAVY, 20, 10, 14);
+        TampilanUtil.hiasLabelIkon(lblTtlRambu, FontAwesomeSolid.TRAFFIC_LIGHT, 16, TampilanUtil.BIRU_CERAH);
+        TampilanUtil.hiasLabelIkon(lblTtlPemain, FontAwesomeSolid.USERS, 16, TampilanUtil.HIJAU_TUA);
+        lblTtlPemain.setPreferredSize(new java.awt.Dimension(225, 22));
+        TampilanUtil.hiasLabelIkon(lblTtlSesi, FontAwesomeSolid.GAMEPAD, 16, TampilanUtil.KUNING);
+        lblValRambu.setForeground(TampilanUtil.BIRU_CERAH);
+        lblValPemain.setForeground(TampilanUtil.HIJAU_TUA);
+        lblValSesi.setForeground(new Color(217, 119, 6));
+        TampilanUtil.hiasLabelIkon(lblCatatanTingkat, FontAwesomeSolid.INFO_CIRCLE, 14, TampilanUtil.BIRU_CERAH);
+        lblCatatanTingkat.setPreferredSize(new java.awt.Dimension(720, 20));
+        TampilanUtil.hiasLabelIkon(lblStatusUser, FontAwesomeSolid.USER_SHIELD, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblStatusApp, FontAwesomeSolid.SHIELD_ALT, 13, TampilanUtil.BIRU_CERAH);
+        lblStatusApp.setPreferredSize(new java.awt.Dimension(290, 20));
+
+        pnlCardRambu.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        pnlCardPemain.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        pnlCardSesi.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        pnlCardRambu.setToolTipText("Klik untuk membuka Data Rambu Lalu Lintas");
+        pnlCardPemain.setToolTipText("Klik untuk membuka Data Akun Pemain");
+        pnlCardSesi.setToolTipText("Klik untuk membuka Halaman Laporan");
+
+        menuBerkas.setIcon(TampilanUtil.ikon(FontAwesomeSolid.FOLDER_OPEN, 14, TampilanUtil.NAVY));
+        menuDataMaster.setIcon(TampilanUtil.ikon(FontAwesomeSolid.SLIDERS_H, 14, TampilanUtil.NAVY));
+        menuLaporan.setIcon(TampilanUtil.ikon(FontAwesomeSolid.CHART_BAR, 14, TampilanUtil.NAVY));
+        menuItemKeluar.setIcon(TampilanUtil.ikon(FontAwesomeSolid.SIGN_OUT_ALT, 14, TampilanUtil.MERAH));
+        menuItemKategori.setIcon(TampilanUtil.ikon(FontAwesomeSolid.TAGS, 14, TampilanUtil.BIRU_CERAH));
+        menuItemRambu.setIcon(TampilanUtil.ikon(FontAwesomeSolid.TRAFFIC_LIGHT, 14, TampilanUtil.BIRU_CERAH));
+        menuItemAkunPemain.setIcon(TampilanUtil.ikon(FontAwesomeSolid.USERS, 14, TampilanUtil.HIJAU));
+        menuItemTingkat.setIcon(TampilanUtil.ikon(FontAwesomeSolid.SLIDERS_H, 14, TampilanUtil.KUNING));
+        menuItemLaporan.setIcon(TampilanUtil.ikon(FontAwesomeSolid.FILE_PDF, 14, TampilanUtil.MERAH));
+        TampilanUtil.hiasTabel(tblRingkasanTingkat);
     }
 
     private void terapkanHakAkses() {
@@ -63,6 +123,15 @@ public class FrmDashboardStafIT extends javax.swing.JFrame {
         menuItemAkunPemain.addActionListener(e -> bukaAnak(new FrmAkunPemain()));
         menuItemTingkat.addActionListener(e -> bukaAnak(new FrmTingkat()));
         menuItemLaporan.addActionListener(e -> bukaAnak(new FrmLaporan()));
+        pnlCardRambu.addMouseListener(new MouseAdapter() {
+            @Override public void mouseClicked(MouseEvent e) { bukaAnak(new FrmRambu()); }
+        });
+        pnlCardPemain.addMouseListener(new MouseAdapter() {
+            @Override public void mouseClicked(MouseEvent e) { bukaAnak(new FrmAkunPemain()); }
+        });
+        pnlCardSesi.addMouseListener(new MouseAdapter() {
+            @Override public void mouseClicked(MouseEvent e) { bukaAnak(new FrmLaporan()); }
+        });
         menuItemKeluar.addActionListener(e -> {
             int j = JOptionPane.showConfirmDialog(this, "Keluar dari sesi Staf IT?",
                     "Konfirmasi Logout", JOptionPane.YES_NO_OPTION);
@@ -91,10 +160,8 @@ public class FrmDashboardStafIT extends javax.swing.JFrame {
                 String status = tersedia >= t.getJumlahSoal() ? "Siap Dimainkan" : "Kurang " + (t.getJumlahSoal() - tersedia) + " Rambu";
                 model.addRow(new Object[] {
                     t.getNamaTingkat(),
-                    t.getJumlahSoal() + " Soal",
-                    t.getBatasWaktu() + " Detik",
-                    t.getJumlahNyawa() + " Nyawa",
                     tersedia + " Rambu",
+                    t.getJumlahSoal() + " Soal (" + t.getBatasWaktu() + " dtk, " + t.getJumlahNyawa() + " Nyawa)",
                     status
                 });
             }
@@ -307,7 +374,7 @@ public class FrmDashboardStafIT extends javax.swing.JFrame {
 
         lblCatatanTingkat.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         lblCatatanTingkat.setForeground(new java.awt.Color(220, 38, 38));
-        lblCatatanTingkat.setText("(Catatan: Tingkat belum dapat dimainkan apabila jumlah rambu aktif < jumlah soal per sesi. Tambahkan rambu melalui menu Data Master -> Data Rambu Lalu Lintas)");
+        lblCatatanTingkat.setText("Catatan: Tingkat siap dimainkan jika jumlah rambu aktif mencukupi syarat soal per sesi (kelola di Data Master -> Rambu).");
 
         javax.swing.GroupLayout pnlTabelTingkatLayout = new javax.swing.GroupLayout(pnlTabelTingkat);
         pnlTabelTingkat.setLayout(pnlTabelTingkatLayout);
@@ -340,7 +407,7 @@ public class FrmDashboardStafIT extends javax.swing.JFrame {
 
         lblStatusApp.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         lblStatusApp.setForeground(new java.awt.Color(71, 85, 100));
-        lblStatusApp.setText("Lokasi Penelitian: SDN 1 Ciawigebang, Kab. Kuningan");
+        lblStatusApp.setText("Game Edukasi Rambu-Rambu Lalu Lintas");
 
         javax.swing.GroupLayout pnlStatusLayout = new javax.swing.GroupLayout(pnlStatus);
         pnlStatus.setLayout(pnlStatusLayout);
@@ -403,16 +470,16 @@ public class FrmDashboardStafIT extends javax.swing.JFrame {
             .addComponent(pnlStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(30, 30, 30)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblJudulRingkasan)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(pnlCardRambu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlCardRambu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(25, 25, 25)
-                        .addComponent(pnlCardPemain, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlCardPemain, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(25, 25, 25)
-                        .addComponent(pnlCardSesi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(pnlCardSesi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addComponent(pnlTabelTingkat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addGap(30, 30, 30))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
