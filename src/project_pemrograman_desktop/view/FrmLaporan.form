@@ -4,8 +4,7 @@
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="2"/>
     <Property name="title" type="java.lang.String" value="Laporan Sistem Edukasi Rambu Lalu Lintas"/>
-    <Property name="resizable" type="boolean" value="false"/>
-  </Properties>
+      </Properties>
   <SyntheticProperties>
     <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
     <SyntheticProperty name="generateCenter" type="boolean" value="true"/>
@@ -28,10 +27,10 @@
           <Component id="pnlHeader" alignment="0" max="32767" attributes="0"/>
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+              <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="pnlPreview" max="32767" attributes="0"/>
                   <Group type="102" attributes="0">
-                      <Component id="btnTampilkanLaporan" min="-2" pref="160" max="-2" attributes="0"/>
+                      <Component id="btnTampilkanLaporan" min="-2" pref="205" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="btnEksporPDF" min="-2" pref="140" max="-2" attributes="0"/>
                       <EmptySpace max="32767" attributes="0"/>
@@ -39,7 +38,7 @@
                   </Group>
                   <Component id="pnlFilterParams" max="32767" attributes="0"/>
               </Group>
-              <EmptySpace pref="25" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -56,8 +55,8 @@
                   <Component id="btnTutup" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-              <Component id="pnlPreview" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="20" max="32767" attributes="0"/>
+              <Component id="pnlPreview" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -115,7 +114,7 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="24" green="bf" red="fb" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Laporan Data Rambu, Riwayat Permainan, dan Rekap Jawaban Benar-Salah (JasperReports)"/>
+            <Property name="text" type="java.lang.String" value="Laporan Data Rambu, Riwayat Permainan, dan Rekap Jawaban Bergrafik (PDF)"/>
           </Properties>
         </Component>
       </SubComponents>
@@ -141,26 +140,26 @@
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="lblJenisLaporan" min="-2" pref="110" max="-2" attributes="0"/>
-                      <Component id="lblKategori" min="-2" pref="110" max="-2" attributes="0"/>
-                      <Component id="lblDari" min="-2" pref="110" max="-2" attributes="0"/>
+                      <Component id="lblJenisLaporan" min="-2" pref="145" max="-2" attributes="0"/>
+                      <Component id="lblKategori" min="-2" pref="145" max="-2" attributes="0"/>
+                      <Component id="lblDari" min="-2" pref="145" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                       <Component id="cmbJenisLaporan" pref="340" max="32767" attributes="0"/>
                       <Component id="cmbKategori" max="32767" attributes="0"/>
                       <Group type="102" attributes="0">
-                          <Component id="txtDariTgl" min="-2" pref="150" max="-2" attributes="0"/>
-                          <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Component id="lblSampai" min="-2" pref="50" max="-2" attributes="0"/>
+                          <Component id="txtDariTgl" min="-2" pref="140" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
+                          <Component id="lblSampai" min="-2" pref="95" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="txtSampaiTgl" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                   <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="lblTingkat" min="-2" pref="80" max="-2" attributes="0"/>
-                      <Component id="lblPemain" min="-2" pref="80" max="-2" attributes="0"/>
+                      <Component id="lblTingkat" min="-2" pref="130" max="-2" attributes="0"/>
+                      <Component id="lblPemain" min="-2" pref="130" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
@@ -211,7 +210,7 @@
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="3">
                 <StringItem index="0" value="Data Rambu per Kategori"/>
-                <StringItem index="1" value="Riwayat Permainan Siswa"/>
+                <StringItem index="1" value="Riwayat Permainan Pemain"/>
                 <StringItem index="2" value="Rekapitulasi Jawaban Benar &amp; Salah"/>
               </StringArray>
             </Property>
@@ -263,17 +262,17 @@
         </Component>
         <Component class="javax.swing.JLabel" name="lblPemain">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Pemain / Siswa:"/>
+            <Property name="text" type="java.lang.String" value="Nama Pemain:"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JComboBox" name="cmbPemain">
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="4">
-                <StringItem index="0" value="Semua Siswa"/>
-                <StringItem index="1" value="Ahmad Fauzi"/>
-                <StringItem index="2" value="Budi Santoso"/>
-                <StringItem index="3" value="Siti Rahma"/>
+                <StringItem index="0" value="Semua Pemain"/>
+                <StringItem index="1" value="Lita Widya Putri"/>
+                <StringItem index="2" value="Finda Farhana"/>
+                <StringItem index="3" value="Sherin Tri Aprilia Pangesti"/>
               </StringArray>
             </Property>
           </Properties>
@@ -391,8 +390,8 @@
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="lblInfoParamAktif" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                  <Component id="jScrollPane1" min="-2" pref="160" max="-2" attributes="0"/>
-                  <EmptySpace pref="14" max="32767" attributes="0"/>
+                  <Component id="jScrollPane1" pref="240" max="32767" attributes="0"/>
+                  <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -407,7 +406,7 @@
               <Color blue="6f" green="3b" red="1b" type="rgb"/>
             </Property>
             <Property name="horizontalAlignment" type="int" value="0"/>
-            <Property name="text" type="java.lang.String" value="LAPORAN DATA RAMBU LALU LINTAS - SDN 1 CIAWIGEBANG"/>
+            <Property name="text" type="java.lang.String" value="LAPORAN DATA RAMBU LALU LINTAS"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="lblInfoParamAktif">

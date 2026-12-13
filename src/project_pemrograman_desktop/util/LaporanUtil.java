@@ -13,7 +13,7 @@ import java.util.Map;
 
 /**
  * Utilitas ekspor laporan ke berkas PDF (KF-17, KF-18, KF-19, KF-20).
- * Menghasilkan dokumen PDF 1.4 valid lengkap dengan kop SDN 1 Ciawigebang,
+ * Menghasilkan dokumen PDF 1.4 valid lengkap dengan kop laporan resmi,
  * parameter penyaring, tabel data, dan grafik batang vektor (khusus rekap jawaban).
  * Template JasperReports (.jrxml) juga tersedia di folder reports/.
  */
@@ -49,7 +49,7 @@ public final class LaporanUtil {
         drawRectFill(sb, MARGIN, y - 38f, W - 2 * MARGIN, 46f, 0.106f, 0.231f, 0.435f);
         drawText(sb, "F2", 14, MARGIN + 14, y - 10f, judul, 1f, 1f, 1f);
         drawText(sb, "F1", 9, MARGIN + 14, y - 26f,
-                "SDN 1 Ciawigebang, Kab. Kuningan  |  " + infoParam, 0.98f, 0.75f, 0.14f);
+                "Game Edukasi Rambu-Rambu Lalu Lintas  |  " + infoParam, 0.98f, 0.75f, 0.14f);
         y -= 56f;
 
         // Lebar kolom proporsional

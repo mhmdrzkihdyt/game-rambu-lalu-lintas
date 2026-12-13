@@ -17,7 +17,7 @@
                  JOIN tingkat_kesulitan t ON t.id_tingkat = s.id_tingkat
                  WHERE DATE(s.waktu_mulai) BETWEEN $P{P_TGL_AWAL} AND $P{P_TGL_AKHIR}
                    AND ($P{P_TINGKAT} = 'Semua' OR t.nama_tingkat = $P{P_TINGKAT})
-                   AND ($P{P_PEMAIN} = 'Semua Siswa' OR u.nama_lengkap = $P{P_PEMAIN})
+                   AND ($P{P_PEMAIN} = 'Semua Pemain' OR u.nama_lengkap = $P{P_PEMAIN})
                  ORDER BY s.waktu_mulai DESC]]>
     </queryString>
     <field name="id_sesi" class="java.lang.Integer"/>
@@ -34,7 +34,7 @@
             <staticText>
                 <reportElement x="0" y="5" width="802" height="24"/>
                 <textElement textAlignment="Center"><font size="16" isBold="true"/></textElement>
-                <text><![CDATA[LAPORAN RIWAYAT PERMAINAN SISWA - SDN 1 CIAWIGEBANG]]></text>
+                <text><![CDATA[LAPORAN RIWAYAT PERMAINAN PEMAIN]]></text>
             </staticText>
         </band>
     </title>

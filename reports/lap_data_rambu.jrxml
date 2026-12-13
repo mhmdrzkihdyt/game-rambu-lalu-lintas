@@ -27,7 +27,7 @@
             <staticText>
                 <reportElement x="0" y="5" width="802" height="24"/>
                 <textElement textAlignment="Center"><font size="16" isBold="true"/></textElement>
-                <text><![CDATA[LAPORAN DATA RAMBU LALU LINTAS PER KATEGORI - SDN 1 CIAWIGEBANG]]></text>
+                <text><![CDATA[LAPORAN DATA RAMBU LALU LINTAS PER KATEGORI]]></text>
             </staticText>
         </band>
     </title>

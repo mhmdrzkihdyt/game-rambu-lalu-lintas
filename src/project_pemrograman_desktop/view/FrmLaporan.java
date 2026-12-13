@@ -22,8 +22,11 @@ import project_pemrograman_desktop.model.Pemain;
 import project_pemrograman_desktop.model.Rambu;
 import project_pemrograman_desktop.model.SesiPermainan;
 import project_pemrograman_desktop.model.TingkatKesulitan;
+import java.awt.Color;
+import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import project_pemrograman_desktop.util.Koneksi;
 import project_pemrograman_desktop.util.LaporanUtil;
+import project_pemrograman_desktop.util.TampilanUtil;
 import project_pemrograman_desktop.util.Validasi;
 
 /**
@@ -47,14 +50,41 @@ public class FrmLaporan extends javax.swing.JFrame {
     private List<String[]> dataAktif = new ArrayList<>();
     private Map<String, int[]> grafikAktif = null;
 
+    static {
+        TampilanUtil.initTema();
+    }
+
     public FrmLaporan() {
         initComponents();
-        setLocationRelativeTo(null);
+        TampilanUtil.aturFullscreen(this, 1024, 680);
+        aturTampilan();
         txtDariTgl.setText("01-11-2026");
         txtSampaiTgl.setText("31-12-2026");
         muatFilter();
         pasangEvent();
         tampilkanLaporan();
+    }
+
+    private void aturTampilan() {
+        if (getContentPane() instanceof javax.swing.JPanel panel) {
+            TampilanUtil.hiasLatarCeria(panel);
+        }
+        TampilanUtil.hiasHeaderModern(pnlHeader);
+        TampilanUtil.hiasLabelIkon(lblTitle, FontAwesomeSolid.CHART_BAR, 24, TampilanUtil.KUNING_CERAH);
+        TampilanUtil.hiasKartuElevasi(pnlFilterParams, Color.WHITE, TampilanUtil.BIRU_CERAH, 18, 12, 16);
+        TampilanUtil.hiasKartuElevasi(pnlPreview, Color.WHITE, TampilanUtil.NAVY, 18, 12, 16);
+        TampilanUtil.hiasLabelIkon(lblJenisLaporan, FontAwesomeSolid.LIST_ALT, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblKategori, FontAwesomeSolid.TAGS, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblTingkat, FontAwesomeSolid.SLIDERS_H, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblPemain, FontAwesomeSolid.USER_CIRCLE, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblDari, FontAwesomeSolid.CALENDAR_ALT, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasLabelIkon(lblSampai, FontAwesomeSolid.CALENDAR_ALT, 13, TampilanUtil.NAVY);
+        TampilanUtil.hiasInputIkon(txtDariTgl, FontAwesomeSolid.CALENDAR_ALT, "dd-MM-yyyy");
+        TampilanUtil.hiasInputIkon(txtSampaiTgl, FontAwesomeSolid.CALENDAR_ALT, "dd-MM-yyyy");
+        TampilanUtil.hiasTombolPrimer(btnTampilkanLaporan, FontAwesomeSolid.EYE);
+        TampilanUtil.hiasTombolSekunder(btnEksporPDF, FontAwesomeSolid.FILE_PDF);
+        TampilanUtil.hiasTombolNetral(btnTutup, FontAwesomeSolid.TIMES);
+        TampilanUtil.hiasTabel(tblLaporanPreview);
     }
 
     private void muatFilter() {
@@ -72,7 +102,7 @@ public class FrmLaporan extends javax.swing.JFrame {
             for (TingkatKesulitan t : daftarTkt) cmbTingkat.addItem(t.getNamaTingkat());
 
             cmbPemain.removeAllItems();
-            cmbPemain.addItem("Semua Siswa");
+            cmbPemain.addItem("Semua Pemain");
             for (Pemain p : daftarPemain) cmbPemain.addItem(p.getNamaLengkap());
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, Koneksi.pesan(ex), "Gagal Memuat Parameter", JOptionPane.ERROR_MESSAGE);
@@ -111,10 +141,10 @@ public class FrmLaporan extends javax.swing.JFrame {
                     });
                 }
             } else if (jenis == 1) {
-                lblJudulLaporanPratinjau.setText("LAPORAN RIWAYAT PERMAINAN SISWA");
+                lblJudulLaporanPratinjau.setText("LAPORAN RIWAYAT PERMAINAN PEMAIN");
                 lblInfoParamAktif.setText("Periode: " + txtDariTgl.getText() + " s/d " + txtSampaiTgl.getText()
                         + " | Tingkat: " + cmbTingkat.getSelectedItem() + " | Pemain: " + cmbPemain.getSelectedItem());
-                kolomAktif = new String[] { "ID", "Nama Siswa", "Tingkat", "Waktu Mulai", "Skor", "Benar/Salah", "Status" };
+                kolomAktif = new String[] { "ID", "Nama Pemain", "Tingkat", "Waktu Mulai", "Skor", "Benar/Salah", "Status" };
                 List<SesiPermainan> list = sesiDao.semuaRiwayat(idTkt, idPem, dariIso, sampaiIso);
                 for (SesiPermainan s : list) {
                     dataAktif.add(new String[] {
@@ -155,6 +185,7 @@ public class FrmLaporan extends javax.swing.JFrame {
                 model.addRow(row);
             }
             tblLaporanPreview.setModel(model);
+            TampilanUtil.hiasTabel(tblLaporanPreview);
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, Koneksi.pesan(ex), "Gagal Memuat Laporan", JOptionPane.ERROR_MESSAGE);
         }
@@ -220,7 +251,6 @@ public class FrmLaporan extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Laporan Sistem Edukasi Rambu Lalu Lintas");
-        setResizable(false);
 
         pnlHeader.setBackground(new java.awt.Color(27, 59, 111));
 
@@ -230,7 +260,7 @@ public class FrmLaporan extends javax.swing.JFrame {
 
         lblSub.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblSub.setForeground(new java.awt.Color(251, 191, 36));
-        lblSub.setText("Laporan Data Rambu, Riwayat Permainan, dan Rekap Jawaban Benar-Salah (JasperReports)");
+        lblSub.setText("Laporan Data Rambu, Riwayat Permainan, dan Rekap Jawaban Bergrafik (PDF)");
 
         javax.swing.GroupLayout pnlHeaderLayout = new javax.swing.GroupLayout(pnlHeader);
         pnlHeader.setLayout(pnlHeaderLayout);
@@ -258,7 +288,7 @@ public class FrmLaporan extends javax.swing.JFrame {
 
         lblJenisLaporan.setText("Jenis Laporan:");
 
-        cmbJenisLaporan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Data Rambu per Kategori", "Riwayat Permainan Siswa", "Rekapitulasi Jawaban Benar & Salah" }));
+        cmbJenisLaporan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Data Rambu per Kategori", "Riwayat Permainan Pemain", "Rekapitulasi Jawaban Benar & Salah" }));
 
         lblTingkat.setText("Tingkat:");
 
@@ -268,7 +298,7 @@ public class FrmLaporan extends javax.swing.JFrame {
 
         cmbKategori.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua", "Peringatan", "Larangan", "Perintah", "Petunjuk" }));
 
-        lblPemain.setText("Pemain / Siswa:");
+        lblPemain.setText("Nama Pemain:");
 
         lblDari.setText("Dari Tanggal:");
 
@@ -285,23 +315,23 @@ public class FrmLaporan extends javax.swing.JFrame {
             .addGroup(pnlFilterParamsLayout.createSequentialGroup()
                 .addGap(16, 16, 16)
                 .addGroup(pnlFilterParamsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblJenisLaporan, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblDari, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblJenisLaporan, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblDari, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlFilterParamsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(cmbJenisLaporan, 0, 340, Short.MAX_VALUE)
                     .addComponent(cmbKategori, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(pnlFilterParamsLayout.createSequentialGroup()
-                        .addComponent(txtDariTgl, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(lblSampai, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtDariTgl, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(14, 14, 14)
+                        .addComponent(lblSampai, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtSampaiTgl)))
                 .addGap(40, 40, 40)
                 .addGroup(pnlFilterParamsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTingkat, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblPemain, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblTingkat, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblPemain, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlFilterParamsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(cmbTingkat, 0, 250, Short.MAX_VALUE)
@@ -356,7 +386,7 @@ public class FrmLaporan extends javax.swing.JFrame {
         lblJudulLaporanPratinjau.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         lblJudulLaporanPratinjau.setForeground(new java.awt.Color(27, 59, 111));
         lblJudulLaporanPratinjau.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblJudulLaporanPratinjau.setText("LAPORAN DATA RAMBU LALU LINTAS - SDN 1 CIAWIGEBANG");
+        lblJudulLaporanPratinjau.setText("LAPORAN DATA RAMBU LALU LINTAS");
 
         lblInfoParamAktif.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         lblInfoParamAktif.setForeground(new java.awt.Color(71, 85, 100));
@@ -413,8 +443,8 @@ public class FrmLaporan extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblInfoParamAktif)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(14, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
+                .addGap(14, 14, 14))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -424,16 +454,16 @@ public class FrmLaporan extends javax.swing.JFrame {
             .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnlPreview, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnTampilkanLaporan, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnTampilkanLaporan, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(btnEksporPDF, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(pnlFilterParams, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addGap(25, 25, 25))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -447,8 +477,8 @@ public class FrmLaporan extends javax.swing.JFrame {
                     .addComponent(btnEksporPDF, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnTutup, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(pnlPreview, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addComponent(pnlPreview, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(20, 20, 20))
         );
 
         pack();
